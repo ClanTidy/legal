@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Te invitaron a ClanTidy</title>
+
+<meta name="theme-color" content="#5E8F6C">
+<style>
+  :root { --bg: #F3E9DC; --card: #FFFDF9; --text: #2B2A26; --muted: #6B665C; --accent: #5E8F6C;
+    --accent-text: #4E7D5C; --terra: #C8664A; --line: #E4D8C6; --soft: #EEF4EF; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1F1E1B; --card: #2B2A26; --text: #F3E9DC; --muted: #BDB4A6; --accent: #8FBF9C;
+      --accent-text: #8FBF9C; --terra: #E08A70; --line: #3D3B35; --soft: #2F3A32; }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: Nunito, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; line-height: 1.6; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+  header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 900;
+    font-size: 1.5rem; letter-spacing: -.02em; color: var(--text); }
+  .brand span { color: var(--accent-text); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px 22px; }
+  .card + .card { margin-top: 16px; }
+  h1 { font-size: 1.8rem; line-height: 1.25; margin: 4px 0 8px; }
+  h2 { font-size: 1.2rem; margin: 28px 0 6px; color: var(--accent-text); }
+  .card > h2:first-child { margin-top: 0; }
+  a { color: var(--accent-text); overflow-wrap: anywhere; }
+  ul { padding-left: 1.3em; } li { margin: 4px 0; }
+  .muted { color: var(--muted); }
+  .lead { font-size: 1.15rem; }
+  .btn { display: inline-block; background: var(--accent); color: #fff; font-weight: 800; text-decoration: none;
+    padding: 12px 20px; border-radius: 12px; border: 0; font: inherit; font-weight: 800; cursor: pointer; }
+  @media (prefers-color-scheme: dark) { .btn { color: #1F1E1B; } }
+  .btn.secondary { background: transparent; color: var(--accent-text); border: 2px solid var(--accent); }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 4px; }
+  .code { font-size: 2rem; font-weight: 900; letter-spacing: .12em; color: var(--terra); margin: 4px 0 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+  .grid div { background: var(--soft); border-radius: 12px; padding: 14px 16px; }
+  .grid b { display: block; margin-bottom: 2px; }
+  ol { padding-left: 1.3em; } ol li { margin: 6px 0; }
+  footer { margin-top: 24px; font-size: .95rem; color: var(--muted); }
+  footer a { margin-right: 16px; }
+</style>
+</head>
+<body><main>
+<header><a class="brand" href="../"><svg viewBox="0 0 100 100" width="36" height="36" aria-hidden="true"><rect width="100" height="100" rx="23" fill="#5E8F6C"/><g transform="translate(0 4)"><path d="M18 46 L50 19 L82 46" fill="none" stroke="#F3E9DC" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="63" r="9" fill="#F3E9DC"/><circle cx="66" cy="63" r="9" fill="#F3E9DC"/><circle cx="50" cy="70" r="7" fill="#C8664A"/></g></svg><div>Clan<span>Tidy</span></div></a></header>
+<div class="card">
+<h1>Te invitaron a ClanTidy</h1>
+<p id="ok" hidden>Tu código de invitación es:</p>
+<div class="code" id="code"></div>
+<p id="bad" hidden>Este link no tiene un código de invitación válido. Pedile a quien te invitó que te lo mande de nuevo.</p>
+<div class="row" id="actions" hidden>
+  <button class="btn" id="open">Abrir en ClanTidy</button>
+  <button class="btn secondary" id="copy">Copiar el código</button>
+</div>
+</div>
+<div class="card">
+<h2>Si todavía no tenés la app</h2>
+<ol>
+<li>Descargá ClanTidy de Google Play (Android) o de la App Store (iPhone). Muy pronto vas a poder hacerlo.</li>
+<li>Entrá con tu email y el código de 6 números que te llega por mail.</li>
+<li>Tocá «Tengo una invitación» y escribí el código de arriba.</li>
+</ol>
+<p class="muted">La invitación vence a los 7 días.</p>
+</div>
+<footer><a href="../privacidad.html">Política de privacidad</a><a href="../terminos.html">Términos y condiciones</a><a href="mailto:clantidy.contacto@gmail.com">Contacto</a></footer>
+</main>
+<script>
+var android = /android/i.test(navigator.userAgent);
+function openApp(path) {
+  location.href = android
+    ? 'intent://' + path + '#Intent;scheme=clantidy;package=com.clantidy.app;end'
+    : 'clantidy://' + path;
+}
+
+var raw = new URLSearchParams(location.search).get('c') || '';
+var plain = raw.replace(/[\s-]/g, '').toUpperCase();
+var code = /^[A-HJKMNP-Z2-9]{8}$/.test(plain) ? plain.slice(0, 4) + '-' + plain.slice(4)
+  : /^[A-Za-z0-9_-]{32}$/.test(raw) ? raw : '';
+if (code) {
+  document.getElementById('code').textContent = code;
+  document.getElementById('ok').hidden = false;
+  document.getElementById('actions').hidden = false;
+  document.getElementById('open').onclick = function () { openApp('invite/' + code); };
+  document.getElementById('copy').onclick = function () {
+    var b = this;
+    navigator.clipboard.writeText(code).then(function () { b.textContent = '¡Copiado!'; });
+  };
+} else document.getElementById('bad').hidden = false;</script></body>
+</html>

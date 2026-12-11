@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.clantidy.app",
+      "sha256_cert_fingerprints": [
+        "F6:BA:16:D5:31:FE:A5:80:60:50:86:5B:2F:2C:77:1A:5D:F5:1B:1D:F5:89:42:46:8B:DE:B7:6C:AD:D3:2B:96"
+      ]
+    }
+  }
+]
