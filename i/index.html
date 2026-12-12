@@ -5,14 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Te invitaron a ClanTidy</title>
 
-<meta name="theme-color" content="#5E8F6C">
+<meta name="theme-color" content="#FAF6F0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
 <style>
-  :root { --bg: #F3E9DC; --card: #FFFDF9; --text: #2B2A26; --muted: #6B665C; --accent: #5E8F6C;
-    --accent-text: #4E7D5C; --terra: #C8664A; --line: #E4D8C6; --soft: #EEF4EF; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #1F1E1B; --card: #2B2A26; --text: #F3E9DC; --muted: #BDB4A6; --accent: #8FBF9C;
-      --accent-text: #8FBF9C; --terra: #E08A70; --line: #3D3B35; --soft: #2F3A32; }
-  }
+  /* Mismos colores y volumen que la app (apps/mobile/src/ui/tokens.ts y depth.tsx). Siempre claro. */
+  :root { color-scheme: light; --bg: #FAF6F0; --card: #FFFFFF; --muted-bg: #F1EADF; --text: #2B2A26;
+    --muted: #4F4A43; --accent: #1F7D48; --accent-text: #1F7D48; --sage: #4E7D5C; --terra: #C8664A;
+    --line: #E3DACC; --soft: #F6DED4;
+    --raised: 0 2px 4px rgba(43,42,38,.05), 0 6px 16px rgba(43,42,38,.08), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -2px 0 rgba(43,42,38,.05);
+    --raised-soft: 0 1px 2px rgba(43,42,38,.06), 0 3px 8px rgba(43,42,38,.06), inset 0 -1px 0 rgba(43,42,38,.06);
+    --raised-btn: 0 2px 4px rgba(43,42,38,.18), 0 4px 10px rgba(43,42,38,.10), inset 0 1px 0 rgba(255,255,255,.28), inset 0 -3px 0 rgba(0,0,0,.16);
+    --lift: 0 10px 22px rgba(43,42,38,.14); }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
   body { margin: 0; background: var(--bg); color: var(--text);
@@ -21,25 +26,44 @@
   header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
   .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 900;
     font-size: 1.5rem; letter-spacing: -.02em; color: var(--text); }
-  .brand span { color: var(--accent-text); }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px 22px; }
+  .brand span { color: var(--sage); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px 22px;
+    box-shadow: var(--raised); }
   .card + .card { margin-top: 16px; }
-  h1 { font-size: 1.8rem; line-height: 1.25; margin: 4px 0 8px; }
-  h2 { font-size: 1.2rem; margin: 28px 0 6px; color: var(--accent-text); }
+  h1 { font-size: 1.9rem; font-weight: 900; line-height: 1.25; margin: 4px 0 8px; }
+  h2 { font-size: 1.25rem; font-weight: 800; margin: 28px 0 6px; color: var(--accent-text); }
   .card > h2:first-child { margin-top: 0; }
   a { color: var(--accent-text); overflow-wrap: anywhere; }
   ul { padding-left: 1.3em; } li { margin: 4px 0; }
   .muted { color: var(--muted); }
   .lead { font-size: 1.15rem; }
-  .btn { display: inline-block; background: var(--accent); color: #fff; font-weight: 800; text-decoration: none;
-    padding: 12px 20px; border-radius: 12px; border: 0; font: inherit; font-weight: 800; cursor: pointer; }
-  @media (prefers-color-scheme: dark) { .btn { color: #1F1E1B; } }
-  .btn.secondary { background: transparent; color: var(--accent-text); border: 2px solid var(--accent); }
+  .btn { display: inline-flex; align-items: center; gap: 6px; background: var(--accent); color: #fff;
+    text-decoration: none; padding: 12px 22px; border-radius: 999px; border: 1px solid var(--accent);
+    font: inherit; font-weight: 800; cursor: pointer; box-shadow: var(--raised-btn);
+    transition: transform .18s ease-out, box-shadow .18s ease-out, background-color .18s ease-out; }
+  .btn.secondary { background: var(--card); color: var(--accent-text); box-shadow: var(--raised-soft); }
+  .btn:hover { transform: translateY(-2px); box-shadow: var(--lift); }
+  .btn.secondary:hover { background: var(--muted-bg); }
   .row { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 4px; }
   .code { font-size: 2rem; font-weight: 900; letter-spacing: .12em; color: var(--terra); margin: 4px 0 8px; }
+  .hero { padding: 0; overflow: hidden; }
+  .hero svg, .hero img { display: block; width: 100%; height: auto; aspect-ratio: 2.6; }
+  .hero .text { padding: 22px 22px 24px; }
+  .pill { display: inline-block; background: var(--soft); color: var(--terra); font-weight: 800; font-size: .9rem;
+    border-radius: 999px; padding: 4px 12px; box-shadow: var(--raised-soft); }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
-  .grid div { background: var(--soft); border-radius: 12px; padding: 14px 16px; }
-  .grid b { display: block; margin-bottom: 2px; }
+  .tile { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--c);
+    border-radius: 12px; padding: 14px 16px; box-shadow: var(--raised);
+    transition: transform .18s ease-out, box-shadow .18s ease-out; }
+  .tile:hover { transform: translateY(-3px); box-shadow: var(--lift); }
+  .tile:hover .icon { transform: scale(1.1); }
+  .tile b { display: block; margin: 8px 0 2px; font-weight: 800; }
+  .icon { position: relative; width: 44px; height: 44px; border-radius: 50%; background: var(--b);
+    display: grid; place-items: center; font-size: 1.35rem; overflow: hidden; transition: transform .18s ease-out;
+    box-shadow: 0 3px 6px color-mix(in srgb, var(--c) 22%, transparent), inset 0 -3px 0 color-mix(in srgb, var(--c) 15%, transparent), inset 0 2px 0 rgba(255,255,255,.7); }
+  .icon::before { content: ""; position: absolute; top: 4px; left: 15%; width: 70%; height: 36%;
+    border-radius: 9px; background: rgba(255,255,255,.45); }
+  .icon span { position: relative; z-index: 1; filter: drop-shadow(0 1px 1px rgba(43,42,38,.25)); }
   ol { padding-left: 1.3em; } ol li { margin: 6px 0; }
   footer { margin-top: 24px; font-size: .95rem; color: var(--muted); }
   footer a { margin-right: 16px; }
