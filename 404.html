@@ -24,6 +24,11 @@
     font-family: Nunito, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; line-height: 1.6; }
   main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
   header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+  /* «Iniciar sesión», arriba a la derecha: abre la app web (pedido 2026-12-12). */
+  header .login { margin-left: auto; padding: 8px 16px; font-size: 15px; white-space: nowrap; }
+  header .brand { white-space: nowrap; }
+  @media (max-width: 420px) { header .login { padding: 7px 12px; font-size: 14px; } }
+  @media (max-width: 340px) { header .login { padding: 6px 10px; font-size: 13px; } header .brand { font-size: 19px; } header .brand svg { width: 30px; height: 30px; } }
   .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 900;
     font-size: 1.5rem; letter-spacing: -.02em; color: var(--text); }
   .brand span { color: var(--sage); }
@@ -65,7 +70,7 @@
 </style>
 </head>
 <body><main>
-<header><a class="brand" href="/"><svg viewBox="0 0 100 100" width="36" height="36" aria-hidden="true"><rect width="100" height="100" rx="23" fill="#5E8F6C"/><g transform="translate(0 4)"><path d="M18 46 L50 19 L82 46" fill="none" stroke="#F3E9DC" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="63" r="9" fill="#F3E9DC"/><circle cx="66" cy="63" r="9" fill="#F3E9DC"/><circle cx="50" cy="70" r="7" fill="#C8664A"/></g></svg><div>Clan<span>Tidy</span></div></a></header>
+<header><a class="brand" href="/"><svg viewBox="0 0 100 100" width="36" height="36" aria-hidden="true"><rect width="100" height="100" rx="23" fill="#5E8F6C"/><g transform="translate(0 4)"><path d="M18 46 L50 19 L82 46" fill="none" stroke="#F3E9DC" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="63" r="9" fill="#F3E9DC"/><circle cx="66" cy="63" r="9" fill="#F3E9DC"/><circle cx="50" cy="70" r="7" fill="#C8664A"/></g></svg><div>Clan<span>Tidy</span></div></a><a class="btn login" href="https://app.clantidy.com">Iniciar sesión</a></header>
 <div class="card"><h1>No encontramos esta página</h1><p><a href="/">Ir al inicio de ClanTidy</a></p></div>
 <footer><a href="/privacidad.html">Política de privacidad</a><a href="/terminos.html">Términos y condiciones</a><a href="mailto:contacto@clantidy.com">Contacto</a></footer>
 </main></body>
