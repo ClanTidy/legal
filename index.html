@@ -46,11 +46,6 @@
   .btn.secondary:hover { background: var(--muted-bg); }
   .row { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 4px; }
   .code { font-size: 2rem; font-weight: 900; letter-spacing: .12em; color: var(--terra); margin: 4px 0 8px; }
-  .hero { padding: 0; overflow: hidden; }
-  .hero svg, .hero img { display: block; width: 100%; height: auto; aspect-ratio: 2.6; }
-  .hero .text { padding: 22px 22px 24px; }
-  .pill { display: inline-block; background: var(--soft); color: var(--terra); font-weight: 800; font-size: .9rem;
-    border-radius: 999px; padding: 4px 12px; box-shadow: var(--raised-soft); }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
   .tile { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--c);
     border-radius: 12px; padding: 14px 16px; box-shadow: var(--raised);
@@ -71,45 +66,11 @@
 </head>
 <body><main>
 <header><a class="brand" href="./"><svg viewBox="0 0 100 100" width="36" height="36" aria-hidden="true"><rect width="100" height="100" rx="23" fill="#5E8F6C"/><g transform="translate(0 4)"><path d="M18 46 L50 19 L82 46" fill="none" stroke="#F3E9DC" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="63" r="9" fill="#F3E9DC"/><circle cx="66" cy="63" r="9" fill="#F3E9DC"/><circle cx="50" cy="70" r="7" fill="#C8664A"/></g></svg><div>Clan<span>Tidy</span></div></a></header>
-<div class="card hero"><svg role="img" aria-label="Una familia frente a su casa" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
-  <defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7D9B8"/><stop offset="1" stop-color="#F3E9DC"/></linearGradient></defs>
-  <rect width="1280" height="720" fill="url(#cielo)"/>
-  <circle cx="980" cy="250" r="120" fill="#E9A07E"/>
-  <g fill="#fff" opacity=".7"><ellipse cx="260" cy="150" rx="90" ry="26"/><ellipse cx="330" cy="130" rx="60" ry="30"/><ellipse cx="760" cy="110" rx="70" ry="20"/></g>
-  <path d="M0 470 C200 380 420 420 640 460 C860 500 1060 400 1280 440 L1280 720 L0 720 Z" fill="#A9C4AE"/>
-  <path d="M0 540 C240 480 480 520 720 540 C960 560 1120 500 1280 520 L1280 720 L0 720 Z" fill="#7FA88A"/>
-  <path d="M0 610 C300 570 700 600 1280 590 L1280 720 L0 720 Z" fill="#5E8F6C"/>
-  <g transform="translate(150 330)">
-    <rect x="20" y="110" width="220" height="150" rx="14" fill="#F3E9DC"/>
-    <path d="M0 130 L130 30 L260 130" fill="none" stroke="#C8664A" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="104" y="180" width="52" height="80" rx="10" fill="#5E8F6C"/>
-    <rect x="44" y="160" width="40" height="40" rx="8" fill="#F7D9B8"/><rect x="176" y="160" width="40" height="40" rx="8" fill="#F7D9B8"/>
-  </g>
-  <g transform="translate(1110 380)"><rect x="-10" y="60" width="20" height="120" rx="8" fill="#7A5A3C"/><circle cx="0" cy="40" r="70" fill="#4E7D5C"/><circle cx="-40" cy="80" r="44" fill="#5E8F6C"/><circle cx="44" cy="78" r="46" fill="#5E8F6C"/></g>
-  <g transform="translate(0 70)">
-    <g transform="translate(560 330)">
-  <rect x="-30.400000000000002" y="57" width="60.800000000000004" height="133" rx="26.6" fill="#C8664A"/>
-  <circle cx="0" cy="28.5" r="28.5" fill="#E8B894"/></g>
-    <g transform="translate(650 315)">
-  <rect x="-32.8" y="61.5" width="65.6" height="143.5" rx="28.700000000000003" fill="#5E8F6C"/>
-  <circle cx="0" cy="30.75" r="30.75" fill="#C98E66"/></g>
-    <g transform="translate(735 390)">
-  <rect x="-20.8" y="39" width="41.6" height="91" rx="18.200000000000003" fill="#E3A23B"/>
-  <circle cx="0" cy="19.5" r="19.5" fill="#E3AE86"/></g>
-    <g transform="translate(800 415)">
-  <rect x="-16.8" y="31.5" width="33.6" height="73.5" rx="14.700000000000001" fill="#D97BA6"/>
-  <circle cx="0" cy="15.75" r="15.75" fill="#F2C7A2"/></g>
-    <g transform="translate(880 340)">
-  <rect x="-28.8" y="54" width="57.6" height="125.99999999999999" rx="25.200000000000003" fill="#8E6BB5"/>
-  <circle cx="0" cy="27" r="27" fill="#F2CDB0"/></g>
-    <g transform="translate(950 470)"><ellipse cx="0" cy="30" rx="38" ry="20" fill="#B07A4E"/><circle cx="34" cy="8" r="18" fill="#B07A4E"/><ellipse cx="44" cy="0" rx="8" ry="14" fill="#7A5A3C"/><rect x="-30" y="38" width="9" height="16" rx="4" fill="#B07A4E"/><rect x="18" y="38" width="9" height="16" rx="4" fill="#B07A4E"/><path d="M-36 22 Q-56 6 -48 -6" stroke="#B07A4E" stroke-width="8" fill="none" stroke-linecap="round"/></g>
-  </g>
-</svg><div class="text">
+<div class="card">
 <h1>Organizá tu familia, como sea que esté formada.</h1>
 <p class="lead">ClanTidy junta el calendario, las tareas, las listas y lo de los chicos en un solo lugar. Sirve para una casa y también para familias en varias casas: cada hogar comparte lo que decide y lo privado sigue siendo privado.</p>
-<p><span class="pill">Gratis y sin publicidad</span></p>
 <p class="muted">Muy pronto en Google Play y en la App Store.</p>
-</div></div>
+</div>
 <div class="card">
 <h2>Qué podés hacer</h2>
 <div class="grid"><div class="tile" style="--c:#2F7FC1;--b:#DCEBF7"><div class="icon" aria-hidden="true">📅</div><b>Calendario compartido</b>El de tu casa, el de cada hijo y el que comparten varios hogares, con colores por persona.</div><div class="tile" style="--c:#1D8C86;--b:#D5EFED"><div class="icon" aria-hidden="true">🏡</div><b>Crianza compartida</b>Días en cada casa, retiros y entregas, y la lista de lo que va en la mochila.</div><div class="tile" style="--c:#1F7D48;--b:#D9F0E1"><div class="icon" aria-hidden="true">✅</div><b>Tareas y listas</b>Quién hace qué, la lista del súper y los materiales del colegio, al día para todos.</div><div class="tile" style="--c:#7B57C2;--b:#EAE2F7"><div class="icon" aria-hidden="true">🧒</div><b>Un solo perfil por hijo</b>Aunque viva en dos casas: sus horarios, actividades y contactos en un mismo lugar.</div><div class="tile" style="--c:#C8664A;--b:#F6DED4"><div class="icon" aria-hidden="true">🎁</div><b>Fichas y regalos</b>Lo que a cada uno le gustaría que le regalen, sin que se repitan los regalos.</div><div class="tile" style="--c:#C0435A;--b:#F8DCE1"><div class="icon" aria-hidden="true">🎲</div><b>Amigo secreto</b>Sorteo con presupuesto: a cada uno le llega su Amigo secreto por mail.</div></div>
