@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preguntas frecuentes · ClanTidy</title>
+<meta name="description" content="Cómo funciona la privacidad entre casas, cuánto cuesta, qué ven los chicos y más.">
+<meta name="theme-color" content="#FAF6F0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+<style>
+  /* Mismos colores y volumen que la app (apps/mobile/src/ui/tokens.ts y depth.tsx). Siempre claro. */
+  :root { color-scheme: light; --bg: #FAF6F0; --card: #FFFFFF; --muted-bg: #F1EADF; --text: #2B2A26;
+    --muted: #4F4A43; --accent: #1F7D48; --accent-text: #1F7D48; --sage: #4E7D5C; --terra: #C8664A;
+    --line: #E3DACC; --soft: #F6DED4;
+    --raised: 0 2px 4px rgba(43,42,38,.05), 0 6px 16px rgba(43,42,38,.08), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -2px 0 rgba(43,42,38,.05);
+    --raised-soft: 0 1px 2px rgba(43,42,38,.06), 0 3px 8px rgba(43,42,38,.06), inset 0 -1px 0 rgba(43,42,38,.06);
+    --raised-btn: 0 2px 4px rgba(43,42,38,.18), 0 4px 10px rgba(43,42,38,.10), inset 0 1px 0 rgba(255,255,255,.28), inset 0 -3px 0 rgba(0,0,0,.16);
+    --lift: 0 10px 22px rgba(43,42,38,.14); }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: Nunito, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; line-height: 1.6; }
+  main { max-width: 880px; margin: 0 auto; padding: 24px 16px 64px; }
+  header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+  /* «Iniciar sesión», arriba a la derecha: abre la app web (pedido 2026-12-12). */
+  header .login { margin-left: auto; padding: 8px 16px; font-size: 15px; white-space: nowrap; }
+  header .brand { white-space: nowrap; }
+  @media (max-width: 420px) { header .login { padding: 7px 12px; font-size: 14px; } }
+  @media (max-width: 340px) { header .login { padding: 6px 10px; font-size: 13px; } header .brand { font-size: 19px; } header .brand svg { width: 30px; height: 30px; } }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 900;
+    font-size: 1.5rem; letter-spacing: -.02em; color: var(--text); }
+  .brand span { color: var(--sage); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px 22px;
+    box-shadow: var(--raised); }
+  .card + .card { margin-top: 16px; }
+  h1 { font-size: 1.9rem; font-weight: 900; line-height: 1.25; margin: 4px 0 8px; }
+  h2 { font-size: 1.25rem; font-weight: 800; margin: 28px 0 6px; color: var(--accent-text); }
+  .card > h2:first-child { margin-top: 0; }
+  a { color: var(--accent-text); overflow-wrap: anywhere; }
+  ul { padding-left: 1.3em; } li { margin: 4px 0; }
+  .muted { color: var(--muted); }
+  .lead { font-size: 1.15rem; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; background: var(--accent); color: #fff;
+    text-decoration: none; padding: 12px 22px; border-radius: 999px; border: 1px solid var(--accent);
+    font: inherit; font-weight: 800; cursor: pointer; box-shadow: var(--raised-btn);
+    transition: transform .18s ease-out, box-shadow .18s ease-out, background-color .18s ease-out; }
+  .btn.secondary { background: var(--card); color: var(--accent-text); box-shadow: var(--raised-soft); }
+  .btn:hover { transform: translateY(-2px); box-shadow: var(--lift); }
+  .btn.secondary:hover { background: var(--muted-bg); }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 4px; }
+  .code { font-size: 2rem; font-weight: 900; letter-spacing: .12em; color: var(--terra); margin: 4px 0 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+  .tile { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--c);
+    border-radius: 12px; padding: 14px 16px; box-shadow: var(--raised);
+    transition: transform .18s ease-out, box-shadow .18s ease-out; }
+  .tile:hover { transform: translateY(-3px); box-shadow: var(--lift); }
+  .tile:hover .icon { transform: scale(1.1); }
+  .tile b { display: block; margin: 8px 0 2px; font-weight: 800; }
+  .icon { position: relative; width: 44px; height: 44px; border-radius: 50%; background: var(--b);
+    display: grid; place-items: center; font-size: 1.35rem; overflow: hidden; transition: transform .18s ease-out;
+    box-shadow: 0 3px 6px color-mix(in srgb, var(--c) 22%, transparent), inset 0 -3px 0 color-mix(in srgb, var(--c) 15%, transparent), inset 0 2px 0 rgba(255,255,255,.7); }
+  .icon::before { content: ""; position: absolute; top: 4px; left: 15%; width: 70%; height: 36%;
+    border-radius: 9px; background: rgba(255,255,255,.45); }
+  .icon span { position: relative; z-index: 1; filter: drop-shadow(0 1px 1px rgba(43,42,38,.25)); }
+  ol { padding-left: 1.3em; } ol li { margin: 6px 0; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: -6px 0 18px; }
+  .tabs a { text-decoration: none; font-weight: 800; color: var(--text); background: var(--card);
+    border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; box-shadow: var(--raised-soft); font-size: .95rem; }
+  .tabs a[aria-current] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .tabs a:hover { transform: translateY(-1px); }
+  @media (max-width: 420px) { .tabs { gap: 6px; } .tabs a { font-size: .85rem; padding: 5px 10px; } }
+  /* Capturas de la app (pedido 2026-12-13), en lugar de los emoji. */
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; margin-top: 14px; }
+  .shot { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: 16px;
+    overflow: hidden; box-shadow: var(--raised); transition: transform .18s ease-out, box-shadow .18s ease-out; }
+  .shot:hover { transform: translateY(-3px); box-shadow: var(--lift); }
+  .shot img { display: block; width: 100%; height: auto; aspect-ratio: 390 / 600; object-fit: cover; object-position: top;
+    border-bottom: 1px solid var(--line); background: var(--bg); }
+  .shot div { padding: 12px 14px 14px; }
+  .shot b { display: block; font-weight: 800; margin-bottom: 2px; }
+  .split { display: grid; grid-template-columns: 1fr 240px; gap: 22px; align-items: start; }
+  .split img { width: 100%; height: auto; aspect-ratio: 390 / 640; object-fit: cover; object-position: top; border-radius: 18px; border: 1px solid var(--line); box-shadow: var(--raised); }
+  @media (max-width: 640px) { .split { grid-template-columns: 1fr; } .split img { max-width: 260px; margin: 0 auto; display: block; } }
+  .steps { counter-reset: paso; list-style: none; padding: 0; }
+  .steps li { counter-increment: paso; position: relative; padding-left: 44px; margin: 12px 0; }
+  .steps li::before { content: counter(paso); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-weight: 900; display: grid; place-items: center; box-shadow: var(--raised-btn); }
+  .kicker { text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; font-weight: 900; color: var(--terra); margin: 0; }
+  .card > .kicker:first-child + h2 { margin-top: 2px; }
+  details { border: 1px solid var(--line); border-radius: 12px; background: var(--card); box-shadow: var(--raised-soft); margin: 10px 0; }
+  summary { cursor: pointer; font-weight: 800; padding: 14px 16px; list-style-position: inside; }
+  details > div { padding: 0 16px 14px; }
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .plan { border: 2px solid var(--c); border-radius: 16px; padding: 18px 20px; background: var(--card); box-shadow: var(--raised); }
+  .plan h2 { margin-top: 0; color: var(--c); }
+  .badge { display: inline-block; font-size: .8rem; font-weight: 900; color: #fff; background: var(--c); border-radius: 999px; padding: 2px 10px; }
+  footer { margin-top: 24px; font-size: .95rem; color: var(--muted); }
+  footer a { margin-right: 16px; }
+</style>
+</head>
+<body><main>
+<header><a class="brand" href="./"><svg viewBox="0 0 100 100" width="36" height="36" aria-hidden="true"><rect width="100" height="100" rx="23" fill="#5E8F6C"/><g transform="translate(0 4)"><path d="M18 46 L50 19 L82 46" fill="none" stroke="#F3E9DC" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="63" r="9" fill="#F3E9DC"/><circle cx="66" cy="63" r="9" fill="#F3E9DC"/><circle cx="50" cy="70" r="7" fill="#C8664A"/></g></svg><div>Clan<span>Tidy</span></div></a><a class="btn login" href="https://app.clantidy.com">Iniciar sesión</a></header>
+<nav class="tabs"><a href="./">Inicio</a><a href="planes.html">Planes</a><a href="preguntas.html" aria-current="page">Preguntas frecuentes</a></nav>
+<div class="card">
+<h1>Preguntas frecuentes</h1>
+<details open><summary>¿Cómo funciona la privacidad? ¿Mi ex va a ver todo?</summary><div><p><b>No.</b> Cada cosa, con quien corresponde: al crear un evento, una tarea, una lista o una nota, eliges quién la ve.</p><div class="grid"><div class="tile" style="--c:#C8664A;--b:#F6DED4"><div class="icon" aria-hidden="true">🔒</div><b>Solo yo</b>Solo tú y nadie más. Por ejemplo, la lista de regalos sorpresa para mamá.</div><div class="tile" style="--c:#5E8F6C;--b:#E1EEE4"><div class="icon" aria-hidden="true">🏠</div><b>Hogar</b>Los que viven contigo en la misma casa. Por ejemplo, la lista del súper.</div><div class="tile" style="--c:#4F63C4;--b:#E0E4F7"><div class="icon" aria-hidden="true">👨‍👩‍👧</div><b>Red familiar</b>Familiares que viven en otras casas. Por ejemplo, el partido de Sofi lo ven mamá y papá, cada uno en su casa.</div></div>
+<p>Lo privado de tu hogar nunca se comparte solo con otra casa, aunque estén en la misma red familiar. Y nada se comparte solo por ser familia: los permisos los decide cada persona.</p>
+<p><b>Puedes tener varias redes.</b> Por ejemplo, una red con papá, la abuela y el tío de parte de papá, y otra red con la familia de mamá.</p></div></details>
+<details><summary>¿Cuánto cuesta?</summary><div><p>ClanTidy es gratis y sin publicidad. Muy pronto llega Pro, con un precio por hogar, no por persona. Ver <a href="planes.html">Planes</a>.</p></div></details>
+<details><summary>Mis hijos viven en dos casas. ¿Hay que cargar todo dos veces?</summary><div><p>No. Cada hijo tiene <b>un solo perfil</b>, aunque viva en dos casas. Los dos hogares se conectan en una red familiar y cada adulto ve y edita solo lo que le permiten. La app no decide nada legal: el régimen de convivencia lo arman ustedes como les sirva.</p></div></details>
+<details><summary>¿Funciona si vivo solo o si somos muchos?</summary><div><p>Sí. No importa si tu hogar es de 1, 2 o 10 personas. Y si tu vida cambia (empiezas a vivir con alguien, llegan hijos, se separan), la app se adapta: sumas o conectas hogares cuando haga falta. La red familiar es opcional.</p></div></details>
+<details><summary>¿Pueden usarla los chicos?</summary><div><p>Sí, si los padres quieren. Un hijo puede tener su propia cuenta para ver y completar sus tareas, su calendario y su lista de deseos. No ve compras, publicidad ni las finanzas del hogar. También pueden asignarle tareas sin que tenga cuenta.</p></div></details>
+<details><summary>¿La abuela o la niñera necesitan instalar la app?</summary><div><p>Para ver y usar lo que les comparten, sí, con su propia cuenta (es gratis). Ven solo lo que ustedes les compartan. En el Amigo secreto, en cambio, puede participar cualquiera solo con su mail.</p></div></details>
+<details><summary>¿En qué celulares funciona?</summary><div><p>Muy pronto en Google Play y en la App Store. Mientras tanto puedes usarla desde el navegador en <a href="https://app.clantidy.com">app.clantidy.com</a>, en el celular o en la computadora.</p></div></details>
+<details><summary>¿Puedo borrar mi cuenta?</summary><div><p>Sí, cuando quieras, desde «Mi cuenta» en la app. Más detalles en la <a href="privacidad.html">política de privacidad</a>.</p></div></details>
+<h2>¿Otra pregunta?</h2>
+<p>Escríbenos a <a href="mailto:contacto@clantidy.com">contacto@clantidy.com</a>.</p>
+</div>
+<footer><a href="privacidad.html">Política de privacidad</a><a href="terminos.html">Términos y condiciones</a><a href="mailto:contacto@clantidy.com">Contacto</a></footer>
+</main></body>
+</html>

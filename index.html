@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ClanTidy · ¡Organiza a toda tu familia en un solo lugar!</title>
-<meta name="description" content="App para organizar familias: calendario, tareas, listas y crianza compartida entre hogares, con la privacidad de cada casa.">
+<meta name="description" content="Calendario familiar, tareas y la lista del súper en un solo lugar, aunque vivan en dos casas. Para custodia compartida, coparentalidad y todo tipo de familias.">
 <meta name="theme-color" content="#FAF6F0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,34 +65,102 @@
     border-radius: 9px; background: rgba(255,255,255,.45); }
   .icon span { position: relative; z-index: 1; filter: drop-shadow(0 1px 1px rgba(43,42,38,.25)); }
   ol { padding-left: 1.3em; } ol li { margin: 6px 0; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: -6px 0 18px; }
+  .tabs a { text-decoration: none; font-weight: 800; color: var(--text); background: var(--card);
+    border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; box-shadow: var(--raised-soft); font-size: .95rem; }
+  .tabs a[aria-current] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .tabs a:hover { transform: translateY(-1px); }
+  @media (max-width: 420px) { .tabs { gap: 6px; } .tabs a { font-size: .85rem; padding: 5px 10px; } }
+  /* Capturas de la app (pedido 2026-12-13), en lugar de los emoji. */
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; margin-top: 14px; }
+  .shot { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: 16px;
+    overflow: hidden; box-shadow: var(--raised); transition: transform .18s ease-out, box-shadow .18s ease-out; }
+  .shot:hover { transform: translateY(-3px); box-shadow: var(--lift); }
+  .shot img { display: block; width: 100%; height: auto; aspect-ratio: 390 / 600; object-fit: cover; object-position: top;
+    border-bottom: 1px solid var(--line); background: var(--bg); }
+  .shot div { padding: 12px 14px 14px; }
+  .shot b { display: block; font-weight: 800; margin-bottom: 2px; }
+  .split { display: grid; grid-template-columns: 1fr 240px; gap: 22px; align-items: start; }
+  .split img { width: 100%; height: auto; aspect-ratio: 390 / 640; object-fit: cover; object-position: top; border-radius: 18px; border: 1px solid var(--line); box-shadow: var(--raised); }
+  @media (max-width: 640px) { .split { grid-template-columns: 1fr; } .split img { max-width: 260px; margin: 0 auto; display: block; } }
+  .steps { counter-reset: paso; list-style: none; padding: 0; }
+  .steps li { counter-increment: paso; position: relative; padding-left: 44px; margin: 12px 0; }
+  .steps li::before { content: counter(paso); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-weight: 900; display: grid; place-items: center; box-shadow: var(--raised-btn); }
+  .kicker { text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; font-weight: 900; color: var(--terra); margin: 0; }
+  .card > .kicker:first-child + h2 { margin-top: 2px; }
+  details { border: 1px solid var(--line); border-radius: 12px; background: var(--card); box-shadow: var(--raised-soft); margin: 10px 0; }
+  summary { cursor: pointer; font-weight: 800; padding: 14px 16px; list-style-position: inside; }
+  details > div { padding: 0 16px 14px; }
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .plan { border: 2px solid var(--c); border-radius: 16px; padding: 18px 20px; background: var(--card); box-shadow: var(--raised); }
+  .plan h2 { margin-top: 0; color: var(--c); }
+  .badge { display: inline-block; font-size: .8rem; font-weight: 900; color: #fff; background: var(--c); border-radius: 999px; padding: 2px 10px; }
   footer { margin-top: 24px; font-size: .95rem; color: var(--muted); }
   footer a { margin-right: 16px; }
 </style>
 </head>
 <body><main>
 <header><a class="brand" href="./"><svg viewBox="0 0 100 100" width="36" height="36" aria-hidden="true"><rect width="100" height="100" rx="23" fill="#5E8F6C"/><g transform="translate(0 4)"><path d="M18 46 L50 19 L82 46" fill="none" stroke="#F3E9DC" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="63" r="9" fill="#F3E9DC"/><circle cx="66" cy="63" r="9" fill="#F3E9DC"/><circle cx="50" cy="70" r="7" fill="#C8664A"/></g></svg><div>Clan<span>Tidy</span></div></a><a class="btn login" href="https://app.clantidy.com">Iniciar sesión</a></header>
-<div class="card">
+<nav class="tabs"><a href="./" aria-current="page">Inicio</a><a href="planes.html">Planes</a><a href="preguntas.html">Preguntas frecuentes</a></nav>
+<div class="card split">
+<div>
 <h1>¡Organiza a toda tu familia en un solo lugar!</h1>
-<p class="lead">ClanTidy te ayuda a organizar los días, las tareas, las compras y las actividades de los chicos.</p>
-<p>No importa si viven todos juntos o en casas diferentes: cada familia puede compartir lo que necesita y mantener sus cosas privadas.</p>
-<p><b>¡Así es más fácil organizarse y ayudarse entre todos!</b></p>
-<p class="muted">Muy pronto en Google Play y en la App Store.</p>
+<p class="lead"><b>ClanTidy simplifica tu día, tu casa y tus hijos: organizados, aunque vivan en 2 casas.</b></p>
+<p>Calendario, tareas y listas en un solo lugar. Tú decides con quién compartes cada cosa.</p>
+<div class="row"><a class="btn" href="https://app.clantidy.com">Empezar gratis</a><a class="btn secondary" href="planes.html">Ver los planes</a></div>
+<p class="muted">Gratis y sin publicidad. Muy pronto en Google Play y en la App Store.</p>
 </div>
+<img src="capturas/inicio.jpg" alt="Inicio de ClanTidy con el día de la familia" loading="lazy" width="390" height="844">
+</div>
+
 <div class="card">
-<h2>Cada cosa, con quien corresponde</h2>
+<p class="kicker">El problema</p>
+<h2>Organizar una familia no es fácil. Menos si no viven todos bajo el mismo techo.</h2>
+<p>Las familias de hoy son de muchas formas:</p>
+<ul>
+<li>Padres separados, con hijos que van y vienen entre dos casas.</li>
+<li>La abuela o la niñera que cuida a los chicos y necesita saber los horarios.</li>
+<li>Alguien que hace las compras para otra casa.</li>
+<li>Un viaje en familia que se organiza entre varias casas.</li>
+</ul>
+<p>Y todo termina en mensajes sueltos, capturas de pantalla y la eterna pregunta: «¿quién la buscaba hoy?».</p>
+</div>
+
+<div class="card">
+<p class="kicker">La solución</p>
+<h2>Un solo lugar para todo, y cada cosa con quien corresponde</h2>
+<p>En ClanTidy cada hogar tiene su propio espacio. No importa si son 1, 2 o 10 personas. Si hace falta, lo conectas con otras casas y comparten <b>solo lo que eligen</b>. Lo demás sigue siendo privado.</p>
 <div class="grid"><div class="tile" style="--c:#C8664A;--b:#F6DED4"><div class="icon" aria-hidden="true">🔒</div><b>Solo yo</b>Solo tú y nadie más. Por ejemplo, la lista de regalos sorpresa para mamá.</div><div class="tile" style="--c:#5E8F6C;--b:#E1EEE4"><div class="icon" aria-hidden="true">🏠</div><b>Hogar</b>Los que viven contigo en la misma casa. Por ejemplo, la lista del súper.</div><div class="tile" style="--c:#4F63C4;--b:#E0E4F7"><div class="icon" aria-hidden="true">👨‍👩‍👧</div><b>Red familiar</b>Familiares que viven en otras casas. Por ejemplo, el partido de Sofi lo ven mamá y papá, cada uno en su casa.</div></div>
-<p><b>Puedes tener varias redes.</b> Por ejemplo, una red con papá, la abuela y el tío de parte de papá, y otra red con la familia de mamá.</p>
-<p class="muted">En el plan gratis, tu hogar se conecta con un hogar más. A los demás familiares los sumas a la red como personas, sin su hogar. Con Pro, puedes conectar más hogares.</p>
 </div>
-<div class="card">
-<h2>Qué puedes hacer</h2>
-<div class="grid"><div class="tile" style="--c:#2F7FC1;--b:#DCEBF7"><div class="icon" aria-hidden="true">📅</div><b>Calendario compartido</b>El de tu casa, el de cada hijo y el que comparten varios hogares, con colores por persona.</div><div class="tile" style="--c:#1D8C86;--b:#D5EFED"><div class="icon" aria-hidden="true">🏡</div><b>Crianza compartida</b>Días en cada casa, retiros y entregas, y la lista de lo que va en la mochila.</div><div class="tile" style="--c:#1F7D48;--b:#D9F0E1"><div class="icon" aria-hidden="true">✅</div><b>Tareas y listas</b>Quién hace qué, la lista del súper y los materiales del colegio, al día para todos.</div><div class="tile" style="--c:#7B57C2;--b:#EAE2F7"><div class="icon" aria-hidden="true">🧒</div><b>Un solo perfil por hijo</b>Aunque viva en dos casas: sus horarios, actividades y contactos en un mismo lugar.</div><div class="tile" style="--c:#C8664A;--b:#F6DED4"><div class="icon" aria-hidden="true">🎁</div><b>Fichas y regalos</b>Lo que a cada uno le gustaría que le regalen, sin que se repitan los regalos.</div><div class="tile" style="--c:#C0435A;--b:#F8DCE1"><div class="icon" aria-hidden="true">🎲</div><b>Amigo secreto</b>Sorteo con presupuesto: a cada uno le llega su Amigo secreto por correo.</div></div>
+
+<div class="card split">
+<div>
+<p class="kicker">Cómo funciona</p>
+<h2>Empezar lleva un minuto</h2>
+<ol class="steps">
+<li><b>Creas tu hogar.</b> Con tu mail, sin contraseñas.</li>
+<li><b>Sumas a quienes viven contigo.</b> Adultos e hijos; los chicos pueden tener su propia cuenta si ustedes quieren.</li>
+<li><b>Si hace falta, conectas otra casa</b> en una red familiar: el otro papá o mamá, los abuelos, quien cuida a los chicos.</li>
+<li><b>Al crear algo, eliges quién lo ve:</b> Solo yo, tu Hogar o la Red. Siempre a la vista, antes de guardar.</li>
+</ol>
 </div>
+<img src="capturas/privacidad.jpg" alt="Al crear un evento, primero se elige quién lo va a ver" loading="lazy" width="390" height="844">
+</div>
+
 <div class="card">
-<h2>Para todas las familias</h2>
-<p>Familias tradicionales y ensambladas, padres separados, hijos que viven en dos casas, abuelos y cuidadores, gente en distintas ciudades. Los permisos los decide cada persona: nada se comparte solo por ser familia.</p>
-<h2>Soporte</h2>
-<p>¿Tienes una pregunta o algo no funciona? Escríbenos a <a href="mailto:contacto@clantidy.com">contacto@clantidy.com</a>.</p>
+<p class="kicker">Qué puedes hacer</p>
+<h2>Todo lo de la familia, en una sola app</h2>
+<div class="shots"><div class="shot" style="--c:#5E8F6C"><img src="capturas/inicio.jpg" alt="Tu día de un vistazo" loading="lazy" width="390" height="844"><div><b>Tu día de un vistazo</b>Lo de hoy de toda la familia y, debajo de cada hijo, dónde está o qué está haciendo.</div></div><div class="shot" style="--c:#2F7FC1"><img src="capturas/calendario.jpg" alt="Calendario compartido" loading="lazy" width="390" height="844"><div><b>Calendario compartido</b>El tuyo, el de tu casa, el de cada hijo y el que comparten varios hogares, con un color por persona.</div></div><div class="shot" style="--c:#1D8C86"><img src="capturas/convivencia.jpg" alt="Crianza compartida" loading="lazy" width="390" height="844"><div><b>Crianza compartida</b>Qué días está cada hijo en cada casa, con el régimen que ustedes elijan, y la lista de lo que va en la mochila.</div></div><div class="shot" style="--c:#1F7D48"><img src="capturas/tareas.jpg" alt="Tareas para todos" loading="lazy" width="390" height="844"><div><b>Tareas para todos</b>Quién hace qué, también los chicos. Cada uno marca lo suyo cuando termina.</div></div><div class="shot" style="--c:#B7791F"><img src="capturas/listas.jpg" alt="La lista del súper familiar" loading="lazy" width="390" height="844"><div><b>La lista del súper familiar</b>Las compras, los útiles o lo que haga falta, al día para todos al instante.</div></div><div class="shot" style="--c:#7B57C2"><img src="capturas/hijo.jpg" alt="Un solo perfil por hijo" loading="lazy" width="390" height="844"><div><b>Un solo perfil por hijo</b>Aunque viva en dos casas: sus horarios, actividades y contactos en un mismo lugar.</div></div><div class="shot" style="--c:#C8664A"><img src="capturas/deseos.jpg" alt="Me gustaría que me regalen" loading="lazy" width="390" height="844"><div><b>Me gustaría que me regalen</b>Cada uno anota lo que le gustaría. Quien lo regala lo marca, sin arruinar la sorpresa.</div></div><div class="shot" style="--c:#C0435A"><img src="capturas/amigo-secreto.jpg" alt="Amigo secreto" loading="lazy" width="390" height="844"><div><b>Amigo secreto</b>Sorteo con presupuesto: a cada uno le llega su Amigo secreto por correo, también a quien no tiene la app.</div></div></div>
+</div>
+
+<div class="card">
+<p class="kicker">Para quién es</p>
+<h2>Para tu familia, en cualquier etapa de tu vida</h2>
+<p>Puedes estar hoy solo, pero mañana empiezas a vivir con alguien, tienen hijos, luego se separan… <b>ClanTidy te mantiene organizado sin importar en qué etapa de tu vida estés.</b></p>
+<p>Familias tradicionales y ensambladas, padres separados y coparentalidad, hijos que viven en dos casas, abuelos y cuidadores, gente en distintas ciudades. Los permisos los decide cada persona: nada se comparte solo por ser familia.</p>
+<p>Y con <b>ClanTidy Pro</b> (muy pronto), hasta pueden organizar un viaje en familia aunque no vivan bajo el mismo techo.</p>
+<div class="row"><a class="btn" href="https://app.clantidy.com">Empezar gratis</a><a class="btn secondary" href="preguntas.html">Preguntas frecuentes</a></div>
 </div>
 <footer><a href="privacidad.html">Política de privacidad</a><a href="terminos.html">Términos y condiciones</a><a href="mailto:contacto@clantidy.com">Contacto</a></footer>
 </main></body>
