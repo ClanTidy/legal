@@ -3,9 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ClanTidy · ¡Organiza a toda tu familia en un solo lugar!</title>
-<meta name="description" content="Calendario familiar, tareas y la lista del súper en un solo lugar, aunque vivan en dos casas. Para custodia compartida, coparentalidad y todo tipo de familias.">
+<title>ClanTidy · Cada familia es diferente. Tu forma de organizarte también.</title>
+<meta name="description" content="Calendario familiar, tareas y la lista del súper en un solo lugar, aunque vivan en dos casas. Tú decides qué compartes y con quién. Gratis y sin publicidad.">
 <meta name="theme-color" content="#FAF6F0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ClanTidy">
+<meta property="og:title" content="ClanTidy · Cada familia es diferente. Tu forma de organizarte también.">
+<meta property="og:description" content="Calendario familiar, tareas y la lista del súper en un solo lugar, aunque vivan en dos casas. Tú decides qué compartes y con quién. Gratis y sin publicidad.">
+<meta property="og:image" content="https://clantidy.com/capturas/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_LA">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
@@ -83,12 +92,64 @@
   .split { display: grid; grid-template-columns: 1fr 240px; gap: 22px; align-items: start; }
   .split img { width: 100%; height: auto; aspect-ratio: 390 / 640; object-fit: cover; object-position: top; border-radius: 18px; border: 1px solid var(--line); box-shadow: var(--raised); }
   @media (max-width: 640px) { .split { grid-template-columns: 1fr; } .split img { max-width: 260px; margin: 0 auto; display: block; } }
+  /* Inicio renovado (pedido 2026-12-13): título directo, un solo botón, capturas en un celular. */
+  .hero { display: grid; grid-template-columns: 1fr 300px; gap: 28px; align-items: center; padding: 18px 6px 28px; }
+  .hero h1 { font-size: clamp(2rem, 4.6vw, 3rem); line-height: 1.12; letter-spacing: -.02em; margin: 0 0 14px; }
+  .hero .lead { font-size: 1.25rem; color: var(--muted); max-width: 30em; }
+  @media (max-width: 720px) { .hero { grid-template-columns: 1fr; } .hero .phone { max-width: 270px; margin: 8px auto 0; } }
+  .btn.big { font-size: 1.1rem; padding: 14px 30px; }
+  .phone { position: relative; margin: 0; }
+  .phone .screen { border: 8px solid #2B2A26; border-radius: 34px; overflow: hidden; background: var(--bg);
+    box-shadow: 0 18px 40px rgba(43,42,38,.18), 0 4px 10px rgba(43,42,38,.12); }
+  .phone img { display: block; width: 100%; height: auto; aspect-ratio: 390 / 720; object-fit: cover; object-position: top; }
+  .phone .tag { position: absolute; left: -14px; bottom: 18%; background: var(--card); color: var(--accent-text); font-weight: 800;
+    font-size: .92rem; padding: 7px 12px; border-radius: 12px; box-shadow: var(--lift); border: 1px solid var(--line); max-width: 85%; }
+  .phone.mini .screen { border-width: 5px; border-radius: 20px; }
+  .phone.mini img { aspect-ratio: 390 / 560; }
+  .steps4 { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 14px; }
+  .steps4 li { display: grid; grid-template-columns: 110px 1fr; gap: 18px; align-items: center; }
+  .steps4 b { font-size: 1.15rem; } .steps4 b span { color: var(--terra); } .steps4 p { margin: 4px 0 0; }
+  .sim-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0 14px; }
+  .sim-opts button { font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px;
+    padding: 12px 6px; border-radius: 14px; background: var(--card); border: 2px solid var(--line); box-shadow: var(--raised-soft); color: var(--text); }
+  .sim-opts button[aria-checked="true"] { border-color: var(--c); background: var(--b); }
+  .sim-opts .icon, .tile .icon { color: var(--c); }
+  .sim-card { border: 1px solid var(--line); border-radius: 16px; padding: 16px; background: var(--bg); }
+  .sim-event { background: var(--card); border-radius: 12px; padding: 12px 14px; box-shadow: var(--raised-soft); display: flex; flex-direction: column; }
+  .sim-event span { color: var(--muted); font-size: .95rem; }
+  .sim-event em { font-style: normal; font-weight: 800; font-size: .9rem; align-self: flex-start; margin-top: 6px; padding: 2px 10px; border-radius: 999px; }
+  .sim-note { font-weight: 700; margin: 12px 2px; }
+  .sim-people { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .sim-people li { display: grid; grid-template-columns: 38px 1fr auto; gap: 10px; align-items: center; background: var(--card);
+    border-radius: 12px; padding: 8px 12px; border: 1px solid var(--line); transition: opacity .2s; }
+  .sim-people small { display: block; color: var(--muted); font-size: .88rem; }
+  .sim-people .av { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; background: var(--muted-bg); }
+  .sim-people i { font-style: normal; font-weight: 800; font-size: .9rem; }
+  .sim-people li.on i { color: var(--accent-text); } .sim-people li.off { opacity: .45; } .sim-people li.off i { color: var(--muted); }
+  .ftabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+  .ftabs button { font: inherit; font-weight: 800; cursor: pointer; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--card); color: var(--text); box-shadow: var(--raised-soft); }
+  .ftabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .fgroup { display: grid; grid-template-columns: 1fr 280px; gap: 24px; align-items: center; }
+  @media (max-width: 720px) { .fgroup { grid-template-columns: 1fr; } .fgroup .phone { max-width: 280px; margin: 0 auto; order: -1; } }
+  .fitems { display: grid; gap: 10px; }
+  .fitem { font: inherit; text-align: left; cursor: pointer; padding: 14px 16px; border-radius: 14px; background: var(--card);
+    border: 1px solid var(--line); border-left: 4px solid var(--line); color: var(--text); }
+  .fitem b { display: block; font-size: 1.08rem; } .fitem span { color: var(--muted); }
+  .fitem[aria-pressed="true"] { border-left-color: var(--accent); box-shadow: var(--raised); }
+  .split .phone { max-width: 260px; justify-self: center; }
+  .quote { border-left: 4px solid var(--terra); padding-left: 14px; }
+  .cta { margin-top: 16px; text-align: center; background: var(--accent); color: #fff; border-radius: 20px; padding: 34px 20px; box-shadow: var(--raised); }
+  .cta h2 { color: #fff; font-size: 1.7rem; margin: 0 0 6px; } .cta p { margin: 0 0 18px; font-size: 1.1rem; }
+  .cta .small { margin: 14px 0 0; font-size: .95rem; opacity: .9; }
+  .btn.light { background: #fff; color: var(--accent-text); border-color: #fff; }
   .steps { counter-reset: paso; list-style: none; padding: 0; }
   .steps li { counter-increment: paso; position: relative; padding-left: 44px; margin: 12px 0; }
   .steps li::before { content: counter(paso); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%;
     background: var(--accent); color: #fff; font-weight: 900; display: grid; place-items: center; box-shadow: var(--raised-btn); }
-  .kicker { text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; font-weight: 900; color: var(--terra); margin: 0; }
-  .card > .kicker:first-child + h2 { margin-top: 2px; }
+  /* «Cómo funciona», «Qué puedes hacer» y «Para quién es», con tamaño de título (pedido 2026-12-13). */
+  .kicker { font-size: 1.75rem; font-weight: 900; line-height: 1.2; letter-spacing: -.01em; color: var(--text); margin: 0; }
+  .card > .kicker:first-child + h2, .split .kicker:first-child + h2 { margin-top: 4px; }
   details { border: 1px solid var(--line); border-radius: 12px; background: var(--card); box-shadow: var(--raised-soft); margin: 10px 0; }
   summary { cursor: pointer; font-weight: 800; padding: 14px 16px; list-style-position: inside; }
   details > div { padding: 0 16px 14px; }
@@ -103,65 +164,105 @@
 <body><main>
 <header><a class="brand" href="./"><svg viewBox="0 0 100 100" width="36" height="36" aria-hidden="true"><rect width="100" height="100" rx="23" fill="#5E8F6C"/><g transform="translate(0 4)"><path d="M18 46 L50 19 L82 46" fill="none" stroke="#F3E9DC" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="63" r="9" fill="#F3E9DC"/><circle cx="66" cy="63" r="9" fill="#F3E9DC"/><circle cx="50" cy="70" r="7" fill="#C8664A"/></g></svg><div>Clan<span>Tidy</span></div></a><a class="btn login" href="https://app.clantidy.com">Iniciar sesión</a></header>
 <nav class="tabs"><a href="./" aria-current="page">Inicio</a><a href="planes.html">Planes</a><a href="preguntas.html">Preguntas frecuentes</a></nav>
-<div class="card split">
+<section class="hero">
 <div>
-<h1>¡Organiza a toda tu familia en un solo lugar!</h1>
-<p class="lead"><b>ClanTidy simplifica tu día, tu casa y tus hijos: organizados, aunque vivan en 2 casas.</b></p>
-<p>Calendario, tareas y listas en un solo lugar. Tú decides con quién compartes cada cosa.</p>
-<div class="row"><a class="btn" href="https://app.clantidy.com">Empezar gratis</a><a class="btn secondary" href="planes.html">Ver los planes</a></div>
-<p class="muted">Gratis y sin publicidad. Muy pronto en Google Play y en la App Store.</p>
+<h1>Cada familia es diferente. Tu forma de organizarte también.</h1>
+<p class="lead">Un solo lugar para organizar tu hogar, conectar con otros y compartir lo que importa. Aunque vivan en casas diferentes.</p>
+<div class="row"><a class="btn big" href="https://app.clantidy.com">Empezar gratis</a></div>
+<p class="muted">Gratis y sin publicidad.</p>
 </div>
-<img src="capturas/inicio.jpg" alt="Inicio de ClanTidy con el día de la familia" loading="lazy" width="390" height="844">
-</div>
+<figure class="phone hero-phone"><div class="screen"><img src="capturas/inicio.jpg" alt="Inicio de ClanTidy con el día de la familia" loading="lazy" width="390" height="844"></div><figcaption class="tag">✓ Sofi está hoy en Casa de Laura</figcaption></figure>
+</section>
 
 <div class="card">
-<p class="kicker">El problema</p>
-<h2>Organizar una familia no es fácil. Menos si no viven todos bajo el mismo techo.</h2>
+<h2>Organizar una familia no es fácil. Menos cuando no viven todos bajo el mismo techo.</h2>
 <p>Las familias de hoy son de muchas formas:</p>
 <ul>
 <li>Padres separados, con hijos que van y vienen entre dos casas.</li>
 <li>La abuela o la niñera que cuida a los chicos y necesita saber los horarios.</li>
-<li>Alguien que hace las compras para otra casa.</li>
-<li>Un viaje en familia que se organiza entre varias casas.</li>
+<li>Parejas con mascotas.</li>
+<li>Familias en las que uno organiza las compras, pero otro es el que las hace.</li>
 </ul>
-<p>Y todo termina en mensajes sueltos, capturas de pantalla y la eterna pregunta: «¿quién la buscaba hoy?».</p>
+<p>Y muchas veces todo termina en mensajes sueltos, capturas de pantalla, la eterna pregunta «¿quién la buscaba hoy?» y compromisos olvidados.</p>
 </div>
 
 <div class="card">
-<p class="kicker">La solución</p>
-<h2>Un solo lugar para todo, y cada cosa con quien corresponde</h2>
-<p>En ClanTidy cada hogar tiene su propio espacio. No importa si son 1, 2 o 10 personas. Si hace falta, lo conectas con otras casas y comparten <b>solo lo que eligen</b>. Lo demás sigue siendo privado.</p>
-<div class="grid"><div class="tile" style="--c:#C8664A;--b:#F6DED4"><div class="icon" aria-hidden="true">🔒</div><b>Solo yo</b>Solo tú y nadie más. Por ejemplo, la lista de regalos sorpresa para mamá.</div><div class="tile" style="--c:#5E8F6C;--b:#E1EEE4"><div class="icon" aria-hidden="true">🏠</div><b>Hogar</b>Los que viven contigo en la misma casa. Por ejemplo, la lista del súper.</div><div class="tile" style="--c:#4F63C4;--b:#E0E4F7"><div class="icon" aria-hidden="true">👨‍👩‍👧</div><b>Red familiar</b>Familiares que viven en otras casas. Por ejemplo, el partido de Sofi lo ven mamá y papá, cada uno en su casa.</div></div>
+<p class="kicker">Cómo funciona</p>
+<h2>Un solo lugar. Diferentes espacios. Una forma más simple de organizarse.</h2>
+<ol class="steps4"><li><figure class="phone mini"><div class="screen"><img src="capturas/crear-hogar.jpg" alt="Crea tu espacio" loading="lazy" width="390" height="844"></div></figure><div><b><span>01.</span> Crea tu espacio</b><p>Empiezas con tu espacio personal y armas tu hogar como te sirva: solo, en pareja o con toda la familia.</p></div></li><li><figure class="phone mini"><div class="screen"><img src="capturas/invitar.jpg" alt="Invita a quienes quieras" loading="lazy" width="390" height="844"></div></figure><div><b><span>02.</span> Invita a quienes quieras</b><p>Sumas a las personas que participan: tu pareja, tus hijos, familiares, quien cuida a los chicos u otros hogares.</p></div></li><li><figure class="phone mini"><div class="screen"><img src="capturas/privacidad.jpg" alt="Organiza y comparte" loading="lazy" width="390" height="844"></div></figure><div><b><span>03.</span> Organiza y comparte</b><p>Creas eventos, tareas y listas, y antes de guardar eliges quién los ve: Solo yo, tu Hogar o la Red.</p></div></li><li><figure class="phone mini"><div class="screen"><img src="capturas/calendario.jpg" alt="Mantén todo conectado" loading="lazy" width="390" height="844"></div></figure><div><b><span>04.</span> Mantén todo conectado</b><p>Ves lo de todos tus espacios en la misma app: lo tuyo, lo de tu casa y lo que comparten con la otra casa.</p></div></li></ol>
 </div>
 
-<div class="card split">
-<div>
-<p class="kicker">Cómo funciona</p>
-<h2>Empezar lleva un minuto</h2>
-<ol class="steps">
-<li><b>Creas tu hogar.</b> Con tu mail, sin contraseñas.</li>
-<li><b>Sumas a quienes viven contigo.</b> Adultos e hijos; los chicos pueden tener su propia cuenta si ustedes quieren.</li>
-<li><b>Si hace falta, conectas otra casa</b> en una red familiar: el otro papá o mamá, los abuelos, quien cuida a los chicos.</li>
-<li><b>Al crear algo, eliges quién lo ve:</b> Solo yo, tu Hogar o la Red. Siempre a la vista, antes de guardar.</li>
-</ol>
+<div class="card">
+<p class="kicker">Tu información. Tus decisiones. Tus permisos.</p>
+<h2>Conectar no significa perder privacidad. Compartir no significa tener acceso a todo.</h2>
+<p>Toca dónde guardas el evento y mira quién lo ve:</p>
+<div class="sim" id="sim">
+<div class="sim-opts" role="radiogroup" aria-label="¿Dónde lo guardas?"><button type="button" role="radio" aria-checked="false" data-k="me" style="--c:#C8664A;--b:#F6DED4"><div class="icon" style="--c:#C8664A;--b:#F6DED4;color:#C8664A" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h1zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg></span></div><b>Solo yo</b></button><button type="button" role="radio" aria-checked="true" data-k="home" style="--c:#5E8F6C;--b:#E1EEE4"><div class="icon" style="--c:#5E8F6C;--b:#E1EEE4;color:#5E8F6C" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 3.2 21.5 11a.8.8 0 0 1-.5 1.4h-2V20a1 1 0 0 1-1 1h-4v-6h-4v6H6a1 1 0 0 1-1-1v-7.6H3a.8.8 0 0 1-.5-1.4z"/></svg></span></div><b>Hogar</b></button><button type="button" role="radio" aria-checked="false" data-k="net" style="--c:#4F63C4;--b:#E0E4F7"><div class="icon" style="--c:#4F63C4;--b:#E0E4F7;color:#4F63C4" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><g fill="currentColor"><circle cx="9" cy="8" r="3.3"/><circle cx="16.8" cy="9" r="2.6"/><path d="M2.5 19.5c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6z"/><path d="M15 13.6c.6-.2 1.2-.3 1.8-.3 2.9 0 4.7 2 4.7 4.8v1.4h-4.6c0-2.3-.7-4.3-1.9-5.9z"/></g></svg></span></div><b>Red familiar</b></button></div>
+<div class="sim-card">
+<div class="sim-event"><b>Partido de Sofi</b><span>Sábado 10:00 · Club del barrio</span><em id="sim-where"></em></div>
+<p id="sim-note" class="sim-note"></p>
+<ul class="sim-people"><li data-ks="me home net"><span class="av">T</span><span><b>Tú</b><small>Quien lo crea</small></span><i></i></li><li data-ks="home net"><span class="av">D</span><span><b>Diego</b><small>Vive contigo</small></span><i></i></li><li data-ks="home net"><span class="av">S</span><span><b>Sofi y Tomi</b><small>Viven contigo</small></span><i></i></li><li data-ks="net"><span class="av">M</span><span><b>Martín</b><small>Papá de Sofi, en otra casa</small></span><i></i></li><li data-ks="net"><span class="av">A</span><span><b>Abuela Rosa</b><small>En otra ciudad</small></span><i></i></li></ul>
 </div>
-<img src="capturas/privacidad.jpg" alt="Al crear un evento, primero se elige quién lo va a ver" loading="lazy" width="390" height="844">
+</div>
 </div>
 
 <div class="card">
 <p class="kicker">Qué puedes hacer</p>
-<h2>Todo lo de la familia, en una sola app</h2>
-<div class="shots"><div class="shot" style="--c:#5E8F6C"><img src="capturas/inicio.jpg" alt="Tu día de un vistazo" loading="lazy" width="390" height="844"><div><b>Tu día de un vistazo</b>Lo de hoy de toda la familia y, debajo de cada hijo, dónde está o qué está haciendo.</div></div><div class="shot" style="--c:#2F7FC1"><img src="capturas/calendario.jpg" alt="Calendario compartido" loading="lazy" width="390" height="844"><div><b>Calendario compartido</b>El tuyo, el de tu casa, el de cada hijo y el que comparten varios hogares, con un color por persona.</div></div><div class="shot" style="--c:#1D8C86"><img src="capturas/convivencia.jpg" alt="Crianza compartida" loading="lazy" width="390" height="844"><div><b>Crianza compartida</b>Qué días está cada hijo en cada casa, con el régimen que ustedes elijan, y la lista de lo que va en la mochila.</div></div><div class="shot" style="--c:#1F7D48"><img src="capturas/tareas.jpg" alt="Tareas para todos" loading="lazy" width="390" height="844"><div><b>Tareas para todos</b>Quién hace qué, también los chicos. Cada uno marca lo suyo cuando termina.</div></div><div class="shot" style="--c:#B7791F"><img src="capturas/listas.jpg" alt="La lista del súper familiar" loading="lazy" width="390" height="844"><div><b>La lista del súper familiar</b>Las compras, los útiles o lo que haga falta, al día para todos al instante.</div></div><div class="shot" style="--c:#7B57C2"><img src="capturas/hijo.jpg" alt="Un solo perfil por hijo" loading="lazy" width="390" height="844"><div><b>Un solo perfil por hijo</b>Aunque viva en dos casas: sus horarios, actividades y contactos en un mismo lugar.</div></div><div class="shot" style="--c:#C8664A"><img src="capturas/deseos.jpg" alt="Me gustaría que me regalen" loading="lazy" width="390" height="844"><div><b>Me gustaría que me regalen</b>Cada uno anota lo que le gustaría. Quien lo regala lo marca, sin arruinar la sorpresa.</div></div><div class="shot" style="--c:#C0435A"><img src="capturas/amigo-secreto.jpg" alt="Amigo secreto" loading="lazy" width="390" height="844"><div><b>Amigo secreto</b>Sorteo con presupuesto: a cada uno le llega su Amigo secreto por correo, también a quien no tiene la app.</div></div></div>
+<h2>Lo que no encuentras en un calendario o unas notas comunes</h2>
+<div class="ftabs" role="tablist"><button type="button" role="tab" id="ft0" aria-controls="fg0" aria-selected="true">Día a día</button><button type="button" role="tab" id="ft1" aria-controls="fg1" aria-selected="false">Dos casas y crianza</button><button type="button" role="tab" id="ft2" aria-controls="fg2" aria-selected="false">Momentos especiales</button></div>
+<div class="fgroup" id="fg0" role="tabpanel" aria-labelledby="ft0">
+<div class="fitems"><button type="button" class="fitem" aria-pressed="true" data-img="inicio" data-title="Tu día de un vistazo" data-tag="Dónde está cada hijo hoy"><b>Tu día de un vistazo</b><span>Debajo de cada hijo, en qué casa está o qué está haciendo. Tocas una carita y ves solo lo suyo.</span></button><button type="button" class="fitem" aria-pressed="false" data-img="calendario" data-title="Un calendario que respeta cada casa" data-tag="Un color por persona"><b>Un calendario que respeta cada casa</b><span>Antes de guardar eliges quién ve cada evento. Lo privado de tu hogar no le llega a la otra casa.</span></button><button type="button" class="fitem" aria-pressed="false" data-img="tareas" data-title="Tareas también para los chicos" data-tag="Cada uno marca lo suyo"><b>Tareas también para los chicos</b><span>Aunque no tengan celular. Y si tienen cuenta, marcan lo suyo sin ver compras ni publicidad.</span></button></div>
+<figure class="phone"><div class="screen"><img src="capturas/inicio.jpg" alt="Tu día de un vistazo" loading="lazy" width="390" height="844"></div><figcaption class="tag">✓ Dónde está cada hijo hoy</figcaption></figure>
+</div>
+<div class="fgroup" id="fg1" role="tabpanel" aria-labelledby="ft1" hidden>
+<div class="fitems"><button type="button" class="fitem" aria-pressed="true" data-img="convivencia" data-title="Dos casas, un mismo plan" data-tag="Qué días está en cada casa"><b>Dos casas, un mismo plan</b><span>Ustedes arman los días en cada casa, como les sirva. Cada cambio queda registrado y les avisa a todos.</span></button><button type="button" class="fitem" aria-pressed="false" data-img="hijo" data-title="Un solo perfil por hijo" data-tag="Lo administran mamá y papá"><b>Un solo perfil por hijo</b><span>Aunque viva en dos casas: su colegio, actividades y contactos en un mismo lugar. Cada adulto ve solo lo que le permiten.</span></button><button type="button" class="fitem" aria-pressed="false" data-img="listas" data-title="La lista del súper familiar" data-tag="Al día para todos"><b>La lista del súper familiar</b><span>Uno la arma y otro la hace: se marca en el súper y se actualiza para todos al instante.</span></button></div>
+<figure class="phone"><div class="screen"><img src="capturas/convivencia.jpg" alt="Dos casas, un mismo plan" loading="lazy" width="390" height="844"></div><figcaption class="tag">✓ Qué días está en cada casa</figcaption></figure>
+</div>
+<div class="fgroup" id="fg2" role="tabpanel" aria-labelledby="ft2" hidden>
+<div class="fitems"><button type="button" class="fitem" aria-pressed="true" data-img="deseos" data-title="Regalos sin repetir ni arruinar la sorpresa" data-tag="El dueño no ve quién lo regala"><b>Regalos sin repetir ni arruinar la sorpresa</b><span>Quien va a regalar algo lo marca. Lo ven todos menos el dueño de la lista.</span></button><button type="button" class="fitem" aria-pressed="false" data-img="amigo-secreto" data-title="Amigo secreto, también sin la app" data-tag="Nadie ve el resultado"><b>Amigo secreto, también sin la app</b><span>A cada uno le llega su Amigo secreto por correo, con su lista de deseos. Nadie ve el resultado, ni quien organiza.</span></button></div>
+<figure class="phone"><div class="screen"><img src="capturas/deseos.jpg" alt="Regalos sin repetir ni arruinar la sorpresa" loading="lazy" width="390" height="844"></div><figcaption class="tag">✓ El dueño no ve quién lo regala</figcaption></figure>
+</div>
+</div>
+
+<div class="card split">
+<div>
+<p class="kicker">Más que organización</p>
+<h2>Organizarse también es encontrar tiempo para estar juntos.</h2>
+<p>Cada semana, una idea para compartir: una cena sin pantallas, una noche de juegos, una caminata. La agendas en un toque y cada uno acepta o propone otro momento.</p>
+<p>Y en el muro, un «Gracias» a quien te dio una mano.</p>
+</div>
+<figure class="phone"><div class="screen"><img src="capturas/momentos.jpg" alt="Pregunta de la semana con ideas para estar juntos" loading="lazy" width="390" height="844"></div><figcaption class="tag">✓ Una idea nueva cada semana</figcaption></figure>
 </div>
 
 <div class="card">
 <p class="kicker">Para quién es</p>
-<h2>Para tu familia, en cualquier etapa de tu vida</h2>
-<p>Puedes estar hoy solo, pero mañana empiezas a vivir con alguien, tienen hijos, luego se separan… <b>ClanTidy te mantiene organizado sin importar en qué etapa de tu vida estés.</b></p>
-<p>Familias tradicionales y ensambladas, padres separados y coparentalidad, hijos que viven en dos casas, abuelos y cuidadores, gente en distintas ciudades. Los permisos los decide cada persona: nada se comparte solo por ser familia.</p>
-<p>Y con <b>ClanTidy Pro</b> (muy pronto), hasta pueden organizar un viaje en familia aunque no vivan bajo el mismo techo.</p>
-<div class="row"><a class="btn" href="https://app.clantidy.com">Empezar gratis</a><a class="btn secondary" href="preguntas.html">Preguntas frecuentes</a></div>
+<h2>Para ti y tu familia, en cualquier etapa de la vida.</h2>
+<p>Cada familia tiene su propia historia. Algunas comienzan con una persona, otras crecen, se ensamblan, comparten hogares o mantienen vínculos importantes a la distancia.</p>
+<p>ClanTidy se adapta a cada realidad, permitiéndote organizar tus espacios y compartir con quienes elijas.</p>
+<p>Familias de una o muchas personas, tradicionales o ensambladas, padres que viven juntos o separados, hijos que comparten dos casas, abuelos, cuidadores y seres queridos en distintas ciudades.</p>
+<p class="quote"><b>Tu familia no tiene que adaptarse a ClanTidy. ClanTidy se adapta a tu familia.</b><br>Porque cada hogar es diferente y cada vínculo tiene su propia dinámica.</p>
+<p><b>Tú decides qué compartes, con quién y cuándo.</b></p>
 </div>
+
+<section class="cta">
+<h2>Ordena tu casa hoy en menos de 1 minuto.</h2>
+<p>Sin tarjeta, sin contraseñas. Gratis y sin publicidad.</p>
+<a class="btn big light" href="https://app.clantidy.com">Empezar gratis</a>
+<p class="small">Muy pronto en Google Play y en la App Store.</p>
+</section>
 <footer><a href="privacidad.html">Política de privacidad</a><a href="terminos.html">Términos y condiciones</a><a href="mailto:contacto@clantidy.com">Contacto</a></footer>
-</main></body>
+</main>
+<script>(function(){var O=[{"k":"me","t":"Solo yo","c":"#C8664A","b":"#F6DED4","note":"Nadie más lo ve. Ni tu pareja, ni la otra casa."},{"k":"home","t":"Hogar","c":"#5E8F6C","b":"#E1EEE4","note":"Lo ven los que viven contigo. La otra casa no se entera."},{"k":"net","t":"Red familiar","c":"#4F63C4","b":"#E0E4F7","note":"Lo ven también la otra casa y la abuela. Lo demás de tu hogar sigue privado."}];
+var s=document.getElementById('sim');if(!s)return;var bs=s.querySelectorAll('.sim-opts button');
+function set(k){var o=O.filter(function(x){return x.k===k})[0];
+bs.forEach(function(b){b.setAttribute('aria-checked',b.dataset.k===k)});
+var w=document.getElementById('sim-where');w.textContent=o.t;w.style.color=o.c;w.style.background=o.b;
+document.getElementById('sim-note').textContent=o.note;
+s.querySelectorAll('.sim-people li').forEach(function(li){var on=li.dataset.ks.split(' ').indexOf(k)>=0;li.className=on?'on':'off';li.querySelector('i').textContent=on?'Lo ve':'No lo ve'});}
+bs.forEach(function(b){b.onclick=function(){set(b.dataset.k)}});set('home');
+var tabs=document.querySelectorAll('.ftabs [role=tab]');tabs.forEach(function(t){t.onclick=function(){
+tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on})}});
+document.querySelectorAll('.fgroup').forEach(function(g){var items=g.querySelectorAll('.fitem');items.forEach(function(it){it.onclick=function(){
+items.forEach(function(x){x.setAttribute('aria-pressed',x===it)});var f=g.querySelector('.phone');
+f.querySelector('img').src='capturas/'+it.dataset.img+'.jpg';f.querySelector('img').alt=it.dataset.title;f.querySelector('.tag').textContent='\u2713 '+it.dataset.tag}})});})();</script></body>
 </html>
