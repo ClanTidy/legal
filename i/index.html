@@ -10,7 +10,7 @@
 <meta property="og:site_name" content="ClanTidy">
 <meta property="og:title" content="Te invitaron a ClanTidy">
 
-<meta property="og:image" content="https://clantidy.com/capturas/compartir.png">
+<meta property="og:image" content="https://clantidy.com/capturas/compartir.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="es_LA">
@@ -222,6 +222,10 @@
   <button class="btn" id="open">Abrir en ClanTidy</button>
   <button class="btn secondary" id="copy">Copiar el código</button>
 </div>
+<div id="fallback" hidden>
+<p>¿No se abrió la app? Puedes seguir desde el navegador, con el mismo código:</p>
+<div class="row"><a class="btn" id="web" href="https://app.clantidy.com">Seguir en la web</a></div>
+</div>
 </div>
 <div class="card">
 <h2>Si todavía no tienes la app</h2>
@@ -237,9 +241,16 @@
 <script>
 var android = /android/i.test(navigator.userAgent);
 function openApp(path) {
-  location.href = android
-    ? 'intent://' + path + '#Intent;scheme=clantidy;package=com.clantidy.app;end'
-    : 'clantidy://' + path;
+  var web = 'https://app.clantidy.com/' + path;
+  if (!android) { location.href = web; return; }
+  location.href = 'intent://' + path + '#Intent;scheme=clantidy;package=com.clantidy.app;S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
+  var shown = false;
+  setTimeout(function () {
+    if (document.hidden || shown) return;
+    shown = true;
+    var box = document.getElementById('fallback');
+    if (box) { box.hidden = false; document.getElementById('web').href = web; }
+  }, 2000);
 }
 
 var raw = new URLSearchParams(location.search).get('c') || '';
