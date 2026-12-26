@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family organizer app: shared calendar, chores and lists · ClanTidy</title>
+<link rel="canonical" href="https://clantidy.com/en/">
+<link rel="alternate" hreflang="es" href="https://clantidy.com/">
+<link rel="alternate" hreflang="en" href="https://clantidy.com/en/">
+<link rel="alternate" hreflang="pt-BR" href="https://clantidy.com/pt/">
+<link rel="alternate" hreflang="x-default" href="https://clantidy.com/en/">
+<meta name="description" content="With or without kids, in one home or two: your household's calendar, chores and grocery list in one place. Everyone sees only what's meant for them. Free, with no ads.">
+<meta name="theme-color" content="#FAF6F0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ClanTidy">
+<meta property="og:title" content="ClanTidy · Stop carrying it all in your head">
+<meta property="og:description" content="With or without kids, in one home or two: your household's calendar, chores and grocery list in one place. Everyone sees only what's meant for them. Free, with no ads.">
+<meta property="og:image" content="https://clantidy.com/capturas/compartir.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+<style>
+  /* Mismos colores y volumen que la app (apps/mobile/src/ui/tokens.ts y depth.tsx). Siempre claro. */
+  :root { color-scheme: light; --bg: #FAF6F0; --card: #FFFFFF; --muted-bg: #F1EADF; --text: #2B2A26;
+    --muted: #4F4A43; --accent: #1F7D48; --accent-text: #1F7D48; --sage: #4E7D5C; --terra: #C8664A;
+    --line: #E3DACC; --soft: #F6DED4;
+    --raised: 0 2px 4px rgba(43,42,38,.05), 0 6px 16px rgba(43,42,38,.08), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -2px 0 rgba(43,42,38,.05);
+    --raised-soft: 0 1px 2px rgba(43,42,38,.06), 0 3px 8px rgba(43,42,38,.06), inset 0 -1px 0 rgba(43,42,38,.06);
+    --raised-btn: 0 2px 4px rgba(43,42,38,.18), 0 4px 10px rgba(43,42,38,.10), inset 0 1px 0 rgba(255,255,255,.28), inset 0 -3px 0 rgba(0,0,0,.16);
+    --lift: 0 10px 22px rgba(43,42,38,.14); }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: Nunito, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; line-height: 1.6; }
+  main { max-width: 880px; margin: 0 auto; padding: 24px 16px 64px; }
+  header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+  /* «Iniciar sesión», arriba a la derecha: abre la app web (pedido 2026-12-12). */
+  header .login { margin-left: auto; padding: 8px 16px; font-size: 15px; white-space: nowrap; }
+  header .brand { white-space: nowrap; }
+  @media (max-width: 420px) { header .login { padding: 7px 12px; font-size: 14px; } }
+  @media (max-width: 340px) { header .login { padding: 6px 10px; font-size: 13px; } header .brand { font-size: 19px; } header .brand svg { width: 30px; height: 30px; } }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 900;
+    font-size: 1.5rem; letter-spacing: -.02em; color: var(--text); }
+  .brand span { color: var(--sage); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px 22px;
+    box-shadow: var(--raised); }
+  .card + .card { margin-top: 16px; }
+  h1 { font-size: 1.9rem; font-weight: 900; line-height: 1.25; margin: 4px 0 8px; }
+  h2 { font-size: 1.25rem; font-weight: 800; margin: 28px 0 6px; color: var(--accent-text); }
+  .card > h2:first-child { margin-top: 0; }
+  a { color: var(--accent-text); overflow-wrap: anywhere; }
+  ul { padding-left: 1.3em; } li { margin: 4px 0; }
+  .muted { color: var(--muted); }
+  .lead { font-size: 1.15rem; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; background: var(--accent); color: #fff;
+    text-decoration: none; padding: 12px 22px; border-radius: 999px; border: 1px solid var(--accent);
+    font: inherit; font-weight: 800; cursor: pointer; box-shadow: var(--raised-btn);
+    transition: transform .18s ease-out, box-shadow .18s ease-out, background-color .18s ease-out; }
+  .btn.secondary { background: var(--card); color: var(--accent-text); box-shadow: var(--raised-soft); }
+  .btn:hover { transform: translateY(-2px); box-shadow: var(--lift); }
+  .btn.secondary:hover { background: var(--muted-bg); }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 4px; }
+  .code { font-size: 2rem; font-weight: 900; letter-spacing: .12em; color: var(--terra); margin: 4px 0 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+  .tile { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--c);
+    border-radius: 12px; padding: 14px 16px; box-shadow: var(--raised);
+    transition: transform .18s ease-out, box-shadow .18s ease-out; }
+  .tile:hover { transform: translateY(-3px); box-shadow: var(--lift); }
+  .tile:hover .icon { transform: scale(1.1); }
+  .tile b { display: block; margin: 8px 0 2px; font-weight: 800; }
+  .icon { position: relative; width: 44px; height: 44px; border-radius: 50%; background: var(--b);
+    display: grid; place-items: center; font-size: 1.35rem; overflow: hidden; transition: transform .18s ease-out;
+    box-shadow: 0 3px 6px color-mix(in srgb, var(--c) 22%, transparent), inset 0 -3px 0 color-mix(in srgb, var(--c) 15%, transparent), inset 0 2px 0 rgba(255,255,255,.7); }
+  .icon::before { content: ""; position: absolute; top: 4px; left: 15%; width: 70%; height: 36%;
+    border-radius: 9px; background: rgba(255,255,255,.45); }
+  .icon span { position: relative; z-index: 1; filter: drop-shadow(0 1px 1px rgba(43,42,38,.25)); }
+  ol { padding-left: 1.3em; } ol li { margin: 6px 0; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: -6px 0 18px; }
+  .tabs a { text-decoration: none; font-weight: 800; color: var(--text); background: var(--card);
+    border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; box-shadow: var(--raised-soft); font-size: .95rem; }
+  .tabs a[aria-current] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .tabs a:hover { transform: translateY(-1px); }
+  @media (max-width: 420px) { .tabs { gap: 6px; } .tabs a { font-size: .85rem; padding: 5px 10px; } }
+  /* Capturas de la app (pedido 2026-12-13), en lugar de los emoji. */
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; margin-top: 14px; }
+  .shot { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: 16px;
+    overflow: hidden; box-shadow: var(--raised); transition: transform .18s ease-out, box-shadow .18s ease-out; }
+  .shot:hover { transform: translateY(-3px); box-shadow: var(--lift); }
+  .shot img { display: block; width: 100%; height: auto; aspect-ratio: 390 / 600; object-fit: cover; object-position: top;
+    border-bottom: 1px solid var(--line); background: var(--bg); }
+  .shot div { padding: 12px 14px 14px; }
+  .shot b { display: block; font-weight: 800; margin-bottom: 2px; }
+  .split { display: grid; grid-template-columns: 1fr 240px; gap: 22px; align-items: start; }
+  .split img { width: 100%; height: auto; aspect-ratio: 390 / 640; object-fit: cover; object-position: top; border-radius: 18px; border: 1px solid var(--line); box-shadow: var(--raised); }
+  @media (max-width: 640px) { .split { grid-template-columns: 1fr; } .split img { max-width: 260px; margin: 0 auto; display: block; } }
+  /* Inicio renovado (pedido 2026-12-13): título directo, un solo botón, capturas en un celular. */
+  .hero { display: grid; grid-template-columns: 1fr 300px; gap: 28px; align-items: center; padding: 18px 6px 28px; }
+  .hero .eyebrow { display: inline-block; margin: 0 0 14px; padding: 6px 14px; border-radius: 14px; background: #E3EEE5; color: #2F5A3B; font-weight: 800; font-size: 1rem; box-shadow: var(--raised-soft); }
+  .hero h1 { font-size: clamp(2rem, 4.6vw, 3rem); line-height: 1.12; letter-spacing: -.02em; margin: 0 0 14px; }
+  .hero .lead { font-size: 1.25rem; color: var(--muted); max-width: 30em; }
+  @media (max-width: 720px) { .hero { grid-template-columns: 1fr; } .hero .phone { max-width: 270px; margin: 8px auto 0; } }
+  .btn.big { font-size: 1.1rem; padding: 14px 30px; }
+  .phone { position: relative; margin: 0; }
+  .phone .screen { border: 8px solid #2B2A26; border-radius: 34px; overflow: hidden; background: var(--bg);
+    box-shadow: 0 18px 40px rgba(43,42,38,.18), 0 4px 10px rgba(43,42,38,.12); }
+  .phone img { display: block; width: 100%; height: auto; aspect-ratio: 390 / 720; object-fit: cover; object-position: top; }
+  .phone .tag { position: absolute; left: -14px; bottom: 18%; background: var(--card); color: var(--accent-text); font-weight: 800;
+    font-size: .92rem; padding: 7px 12px; border-radius: 12px; box-shadow: var(--lift); border: 1px solid var(--line); max-width: 85%; }
+  .phone.mini .screen { border-width: 5px; border-radius: 20px; }
+  .phone.mini img { aspect-ratio: 390 / 560; }
+  /* Pulido (pedido 2026-12-13): tarjetas con ícono de línea, pasos sin capturas, chips y manifiesto. */
+  .card { padding: 32px 28px; } .card + .card, .card + .manifesto, .manifesto + .cta { margin-top: 20px; }
+  @media (max-width: 520px) { .card { padding: 24px 18px; } }
+  .lic { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; flex: none;
+    color: var(--c, var(--accent)); background: color-mix(in srgb, var(--c, var(--accent)) 12%, #fff); }
+  .cards4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 14px 0 16px; }
+  @media (max-width: 560px) { .cards4 { grid-template-columns: 1fr; } }
+  .mini-card { display: flex; gap: 14px; align-items: flex-start; background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; padding: 16px; box-shadow: var(--raised-soft); transition: transform .2s ease-out, box-shadow .2s ease-out; }
+  .mini-card:hover, .steps4 li:hover { transform: translateY(-2px); box-shadow: var(--lift); }
+  .mini-card p { margin: 0; font-weight: 600; }
+  .steps4 { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 860px) { .steps4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .steps4 { grid-template-columns: 1fr; } }
+  .steps4 li { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; box-shadow: var(--raised-soft);
+    transition: transform .2s ease-out, box-shadow .2s ease-out; }
+  .step-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .steps4 .num { font-size: 2.3rem; font-weight: 900; line-height: 1; color: var(--terra); letter-spacing: -.03em; }
+  .steps4 b { display: block; font-size: 1.15rem; } .steps4 p { margin: 6px 0 0; color: var(--muted); }
+  .chips { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .chips li { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 999px; background: var(--card);
+    border: 1px solid var(--line); box-shadow: var(--raised-soft); font-weight: 700; margin: 0; }
+  .chips .lic { width: 32px; height: 32px; border-radius: 50%; } .chips .lic svg { width: 18px; height: 18px; }
+  .manifesto { text-align: center; border: 2px solid color-mix(in srgb, var(--terra) 35%, transparent); background: color-mix(in srgb, var(--terra) 6%, #fff);
+    border-radius: 22px; padding: 34px 24px; }
+  .manifesto p { margin: 0 auto 10px; max-width: 34em; font-size: 1.1rem; color: var(--muted); }
+  .manifesto .m1 { font-size: clamp(1.35rem, 3vw, 1.7rem); font-weight: 900; color: var(--text); line-height: 1.25; }
+  .manifesto .m2 { margin: 16px auto 0; font-weight: 900; color: var(--accent-text); font-size: 1.2rem; }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 5px; margin: 10px 0 16px; background: var(--muted-bg);
+    border-radius: 999px; }
+  .seg button { font: inherit; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 8px 6px; border-radius: 999px; border: 0; background: transparent; color: var(--muted);
+    transition: background-color .25s ease, color .25s ease, box-shadow .25s ease, transform .15s ease; }
+  .seg button .icon { width: 30px; height: 30px; box-shadow: none; } .seg button .icon::before { display: none; }
+  .seg button .icon svg { width: 18px; height: 18px; }
+  .seg button:active { transform: scale(.97); }
+  .seg button[aria-checked="true"] { background: var(--card); color: var(--c); box-shadow: var(--raised); }
+  @media (max-width: 480px) { .seg { border-radius: 18px; } .seg button { flex-direction: column; gap: 2px; border-radius: 14px; font-size: .9rem; } }
+  .sim-opts .icon, .tile .icon { color: var(--c); }
+  .sim-card { border: 1px solid var(--line); border-radius: 16px; padding: 16px; background: var(--bg); }
+  .sim-event { background: var(--card); border-radius: 12px; padding: 12px 14px; box-shadow: var(--raised-soft); display: flex; flex-direction: column; }
+  .sim-event span { color: var(--muted); font-size: .95rem; }
+  .sim-event em { font-style: normal; font-weight: 800; font-size: .9rem; align-self: flex-start; margin-top: 6px; padding: 2px 10px; border-radius: 999px; }
+  .sim-note { font-weight: 700; margin: 12px 2px; }
+  .sim-people { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .sim-people li { display: grid; grid-template-columns: 38px 1fr auto; gap: 10px; align-items: center; background: var(--card);
+    border-radius: 12px; padding: 8px 12px; border: 1px solid var(--line);
+    transition: opacity .35s ease, transform .35s ease, filter .35s ease, background-color .35s ease; }
+  .sim-people small { display: block; color: var(--muted); font-size: .88rem; }
+  .sim-people .av { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; background: var(--muted-bg); }
+  .badge-see { font-style: normal; font-weight: 800; font-size: .9rem; display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 12px 4px 8px; border-radius: 999px; transition: background-color .35s ease, color .35s ease; }
+  .badge-see svg { width: 18px; height: 18px; }
+  .sim-people li.on .badge-see { background: #D9F0E1; color: var(--accent-text); } .sim-people li.on .e-off { display: none; }
+  .sim-people li.off { opacity: .5; transform: scale(.98); filter: grayscale(1); background: var(--muted-bg); }
+  .sim-people li.off .badge-see { background: #E7E1D7; color: var(--muted); } .sim-people li.off .e-on { display: none; }
+  .badge-see span { display: inline-flex; }
+  @media (max-width: 480px) { .sim-people li { gap: 8px; padding: 8px 10px; grid-template-columns: 34px 1fr auto; }
+    .sim-people .av { width: 34px; height: 34px; } .badge-see { font-size: .8rem; padding: 3px 9px 3px 6px; gap: 4px; } .badge-see svg { width: 15px; height: 15px; } }
+  @media (prefers-reduced-motion: reduce) { .sim-people li, .seg button, .mini-card, .steps4 li { transition: none; } }
+  .ftabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+  .ftabs button { font: inherit; font-weight: 800; cursor: pointer; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--card); color: var(--text); box-shadow: var(--raised-soft); }
+  .ftabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .fgroup { display: grid; grid-template-columns: 1fr 280px; gap: 24px; align-items: center; }
+  @media (max-width: 720px) { .fgroup { grid-template-columns: 1fr; } .fgroup .phone { max-width: 280px; margin: 0 auto; order: -1; } }
+  .fitems { display: grid; gap: 10px; }
+  .fitem { font: inherit; text-align: left; cursor: pointer; padding: 14px 16px; border-radius: 14px; background: var(--card);
+    border: 1px solid var(--line); border-left: 4px solid var(--line); color: var(--text); }
+  .fitem b { display: block; font-size: 1.08rem; } .fitem span { color: var(--muted); }
+  .fitem[aria-pressed="true"] { border-left-color: var(--accent); box-shadow: var(--raised); }
+  .split .phone { max-width: 260px; justify-self: center; }
+  .quote { border-left: 4px solid var(--terra); padding-left: 14px; }
+  .cta { margin-top: 16px; text-align: center; background: var(--accent); color: #fff; border-radius: 20px; padding: 34px 20px; box-shadow: var(--raised); }
+  .cta h2 { color: #fff; font-size: 1.7rem; margin: 0 0 6px; } .cta p { margin: 0 0 18px; font-size: 1.1rem; }
+  .cta .small { margin: 14px 0 0; font-size: .95rem; opacity: .9; }
+  .btn.light { background: #fff; color: var(--accent-text); border-color: #fff; }
+  .steps { counter-reset: paso; list-style: none; padding: 0; }
+  .steps li { counter-increment: paso; position: relative; padding-left: 44px; margin: 12px 0; }
+  .steps li::before { content: counter(paso); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-weight: 900; display: grid; place-items: center; box-shadow: var(--raised-btn); }
+  /* «Cómo funciona», «Qué puedes hacer» y «Para quién es», con tamaño de título (pedido 2026-12-13). */
+  .kicker { font-size: 1.75rem; font-weight: 900; line-height: 1.2; letter-spacing: -.01em; color: var(--text); margin: 0; }
+  .card > .kicker:first-child + h2, .split .kicker:first-child + h2 { margin-top: 4px; }
+  details { border: 1px solid var(--line); border-radius: 12px; background: var(--card); box-shadow: var(--raised-soft); margin: 10px 0; }
+  summary { cursor: pointer; font-weight: 800; padding: 16px 48px 16px 18px; list-style: none; position: relative; border-radius: 12px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ""; position: absolute; right: 20px; top: 50%; width: 9px; height: 9px; margin-top: -7px;
+    border-right: 2.5px solid var(--accent); border-bottom: 2.5px solid var(--accent); transform: rotate(45deg); transition: transform .25s ease; }
+  details[open] summary::after { transform: rotate(-135deg); margin-top: -2px; }
+  summary:hover { background: var(--muted-bg); }
+  details[open] > div { animation: faqOpen .25s ease; }
+  @keyframes faqOpen { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+  details > div { padding: 0 18px 16px; }
+  .more { margin: 16px 0 0; font-weight: 700; }
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .plan { border: 2px solid var(--c); border-radius: 16px; padding: 18px 20px; background: var(--card); box-shadow: var(--raised); }
+  .plan h2 { margin-top: 0; color: var(--c); }
+  .badge { display: inline-block; font-size: .8rem; font-weight: 900; color: #fff; background: var(--c); border-radius: 999px; padding: 2px 10px; }
+  .notice { background: var(--soft); border-radius: 12px; padding: 10px 14px; margin: 0 0 14px; font-weight: 700; }
+  .langs { display: flex; justify-content: flex-end; gap: 4px; margin: -8px 0 10px; font-size: .95rem; }
+  .langs a { color: var(--muted); text-decoration: none; padding: 6px 10px; border-radius: 999px; font-weight: 700; }
+  .langs a[aria-current] { background: var(--muted-bg); color: var(--text); }
+  footer { margin-top: 24px; font-size: .95rem; color: var(--muted); }
+  footer a { margin-right: 16px; }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://clantidy.com/#org","name":"ClanTidy","url":"https://clantidy.com/","logo":"https://clantidy.com/capturas/logo.png","email":"contacto@clantidy.com"},{"@type":"WebSite","name":"ClanTidy","url":"https://clantidy.com/","publisher":{"@id":"https://clantidy.com/#org"}},{"@type":"WebApplication","name":"ClanTidy","url":"https://app.clantidy.com","description":"With or without kids, in one home or two: your household's calendar, chores and grocery list in one place. Everyone sees only what's meant for them. Free, with no ads.","applicationCategory":"LifestyleApplication","operatingSystem":"Web","inLanguage":"es","image":"https://clantidy.com/capturas/compartir.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://clantidy.com/#org"}}]}</script>
+</head>
+<body><main>
+<nav class="langs" aria-label="Idioma · Language"><a href="/" lang="es" hreflang="es">Español</a><a href="/en/" lang="en" hreflang="en" aria-current="true">English</a><a href="/pt/" lang="pt-BR" hreflang="pt-BR">Português</a></nav>
+<header><a class="brand" href="./"><svg viewBox="0 0 100 100" width="36" height="36" aria-hidden="true"><rect width="100" height="100" rx="23" fill="#5E8F6C"/><g transform="translate(0 4)"><path d="M18 46 L50 19 L82 46" fill="none" stroke="#F3E9DC" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="63" r="9" fill="#F3E9DC"/><circle cx="66" cy="63" r="9" fill="#F3E9DC"/><circle cx="50" cy="70" r="7" fill="#C8664A"/></g></svg><div>Clan<span>Tidy</span></div></a><a class="btn login" href="https://app.clantidy.com">Sign in</a></header>
+<p class="notice">For now, the app itself is in Spanish. English is on the way.</p>
+<nav class="tabs"><a href="./" aria-current="page">Home</a><a href="/en/plans.html">Plans</a><a href="/en/faq.html">FAQ</a></nav>
+<section class="hero">
+<div>
+<p class="eyebrow">With or without kids. In one home or two.</p>
+<h1>Stop carrying it all in your head.</h1>
+<p class="lead">Your household's calendar, chores, grocery list and birthdays, all in one place. For couples, siblings who live together, families with kids and anyone caring for their parents. Everyone sees only what's meant for them.</p>
+<div class="row"><a class="btn big" href="https://app.clantidy.com">Start free</a></div>
+<p class="muted">Free, with no ads. Ready in under a minute.</p>
+</div>
+<figure class="phone hero-phone"><div class="screen"><img src="/capturas/inicio.jpg" alt="ClanTidy home screen showing the family's day" loading="lazy" width="390" height="844"></div></figure>
+</section>
+
+<div class="card">
+<p class="kicker">The daily juggle</p>
+<h2>Being the one who remembers everything is exhausting. And hardly anyone notices.</h2>
+<p>The school play, the jersey for the game, the pediatrician appointment, who paid for the field trip. It all runs through your head:</p>
+<div class="cards4"><div class="mini-card" style="--c:#1D8C86"><span class="lic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span><p>The important stuff gets lost in group chats, between voice notes and screenshots.</p></div><div class="mini-card" style="--c:#C8664A"><span class="lic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 11 7.5 6.5l5 4.5"/><path d="M4 10v8h7v-8"/><path d="M12.5 9.5 16.5 6l5 4.5"/><path d="M14 9.5V18h6v-8"/></svg></span><p>The other home “didn't know”, and the kids pay for it.</p></div><div class="mini-card" style="--c:#B7791F"><span class="lic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1.2"/></svg></span><p>You keep track of who paid for school, clothes and the dentist.</p></div><div class="mini-card" style="--c:#4F63C4"><span class="lic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><p>You're texting Grandma the schedule for the third time.</p></div></div>
+<p>You've tried calendars where you share all or nothing, and apps that charge each parent or are full of ads. ClanTidy was made to give you <b>peace of mind</b>: everything is there, everyone knows their part, and what's yours stays yours.</p>
+</div>
+
+<div class="card">
+<p class="kicker">How it works</p>
+<h2>One place. Different spaces. A simpler way to get organized.</h2>
+<ol class="steps4"><li><div class="step-top"><span class="num">01</span><span class="lic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M12 12.5v5M9.5 15h5"/></svg></span></div><b>Create your space</b><p>Start with your personal space and set up your household your way: on your own, as a couple or with the whole family.</p></li><li><div class="step-top"><span class="num">02</span><span class="lic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="8" r="3.6"/><path d="M3 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M18.5 7.5v5M16 10h5"/></svg></span></div><b>Invite whoever you want</b><p>Add the people who take part: your partner, your kids, relatives, whoever looks after the children, or other homes.</p></li><li><div class="step-top"><span class="num">03</span><span class="lic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/><path d="M12 14v2.5"/></svg></span></div><b>Organize and share</b><p>Create events, tasks and lists, and before saving choose who sees them: Only me, your Household or Others (the people you pick).</p></li><li><div class="step-top"><span class="num">04</span><span class="lic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span></div><b>Keep it all connected</b><p>See all your spaces in the same app: what's yours, what's your household's and what you share with the other home.</p></li></ol>
+</div>
+
+<div class="card">
+<p class="kicker">Your information. Your decisions. Your permissions.</p>
+<h2>Being connected doesn't mean giving up privacy. Sharing doesn't mean access to everything.</h2>
+<p>Tap where you save the event and see who can view it:</p>
+<div class="sim" id="sim">
+<div class="sim-opts seg" role="radiogroup" aria-label="Where do you save it?"><button type="button" role="radio" aria-checked="false" data-k="me" style="--c:#C8664A;--b:#F6DED4"><div class="icon" style="--c:#C8664A;--b:#F6DED4;color:#C8664A" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h1zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg></span></div><b>Only me</b></button><button type="button" role="radio" aria-checked="true" data-k="home" style="--c:#5E8F6C;--b:#E1EEE4"><div class="icon" style="--c:#5E8F6C;--b:#E1EEE4;color:#5E8F6C" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 3.2 21.5 11a.8.8 0 0 1-.5 1.4h-2V20a1 1 0 0 1-1 1h-4v-6h-4v6H6a1 1 0 0 1-1-1v-7.6H3a.8.8 0 0 1-.5-1.4z"/></svg></span></div><b>Household</b></button><button type="button" role="radio" aria-checked="false" data-k="net" style="--c:#4F63C4;--b:#E0E4F7"><div class="icon" style="--c:#4F63C4;--b:#E0E4F7;color:#4F63C4" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><g fill="currentColor"><circle cx="9" cy="8" r="3.3"/><circle cx="16.8" cy="9" r="2.6"/><path d="M2.5 19.5c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6z"/><path d="M15 13.6c.6-.2 1.2-.3 1.8-.3 2.9 0 4.7 2 4.7 4.8v1.4h-4.6c0-2.3-.7-4.3-1.9-5.9z"/></g></svg></span></div><b>Others</b></button></div>
+<div class="sim-card">
+<div class="sim-event"><b>Sofi's game</b><span>Saturday 10:00 · Local club</span><em id="sim-where"></em></div>
+<p id="sim-note" class="sim-note"></p>
+<ul class="sim-people" aria-live="polite"><li data-ks="me home net"><span class="av">T</span><span><b>You</b><small>Created it</small></span><i class="badge-see"><span class="e-on"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span><span class="e-off"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16"/><path d="M9.9 5.8A9.6 9.6 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16.8 16.8 0 0 1-2.9 3.7M6.4 7.2C3.9 9 2.5 12 2.5 12S6 18.5 12 18.5c1.5 0 2.8-.4 4-1"/></svg></span><span class="txt"></span></i></li><li data-ks="home net"><span class="av">D</span><span><b>Diego</b><small>Lives with you</small></span><i class="badge-see"><span class="e-on"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span><span class="e-off"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16"/><path d="M9.9 5.8A9.6 9.6 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16.8 16.8 0 0 1-2.9 3.7M6.4 7.2C3.9 9 2.5 12 2.5 12S6 18.5 12 18.5c1.5 0 2.8-.4 4-1"/></svg></span><span class="txt"></span></i></li><li data-ks="home net"><span class="av">S</span><span><b>Sofi and Tomi</b><small>Live with you</small></span><i class="badge-see"><span class="e-on"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span><span class="e-off"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16"/><path d="M9.9 5.8A9.6 9.6 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16.8 16.8 0 0 1-2.9 3.7M6.4 7.2C3.9 9 2.5 12 2.5 12S6 18.5 12 18.5c1.5 0 2.8-.4 4-1"/></svg></span><span class="txt"></span></i></li><li data-ks="net"><span class="av">M</span><span><b>Martín</b><small>Sofi's dad, in another home</small></span><i class="badge-see"><span class="e-on"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span><span class="e-off"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16"/><path d="M9.9 5.8A9.6 9.6 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16.8 16.8 0 0 1-2.9 3.7M6.4 7.2C3.9 9 2.5 12 2.5 12S6 18.5 12 18.5c1.5 0 2.8-.4 4-1"/></svg></span><span class="txt"></span></i></li><li data-ks="net"><span class="av">A</span><span><b>Grandma Rosa</b><small>In another city</small></span><i class="badge-see"><span class="e-on"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span><span class="e-off"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16"/><path d="M9.9 5.8A9.6 9.6 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16.8 16.8 0 0 1-2.9 3.7M6.4 7.2C3.9 9 2.5 12 2.5 12S6 18.5 12 18.5c1.5 0 2.8-.4 4-1"/></svg></span><span class="txt"></span></i></li></ul>
+</div>
+</div>
+</div>
+
+<div class="card">
+<p class="kicker">What you can do</p>
+<h2>What a regular calendar or notes app won't give you</h2>
+<div class="ftabs" role="tablist"><button type="button" role="tab" id="ft0" aria-controls="fg0" aria-selected="true">Day to day</button><button type="button" role="tab" id="ft1" aria-controls="fg1" aria-selected="false">Two homes and parenting</button><button type="button" role="tab" id="ft2" aria-controls="fg2" aria-selected="false">Special moments</button></div>
+<div class="fgroup" id="fg0" role="tabpanel" aria-labelledby="ft0">
+<div class="fitems"><button type="button" class="fitem" aria-pressed="true" data-img="inicio" data-title="Your day at a glance" data-tag="Where each child is today"><b>Your day at a glance</b><span>Under each child, which home they're in or what they're doing. Tap a face and see only their things.</span></button><button type="button" class="fitem" aria-pressed="false" data-img="calendario" data-title="A calendar that respects each home" data-tag="One color per person"><b>A calendar that respects each home</b><span>Before saving, choose who sees each event. What's private in your household never reaches the other home.</span></button><button type="button" class="fitem" aria-pressed="false" data-img="tareas" data-title="Chores for the kids too" data-tag="Everyone checks off their own"><b>Chores for the kids too</b><span>Even if they don't have a phone. And if they have an account, they check off their own chores without seeing purchases or ads.</span></button><button type="button" class="fitem" aria-pressed="false" data-img="mascotas" data-title="Who fed the pet?" data-tag="Who did it and when"><b>Who fed the pet?</b><span>Meals, medicine and walks, each with its time. Whoever does it checks it off, kids included, and everyone else sees it.</span></button></div>
+<figure class="phone"><div class="screen"><img src="/capturas/inicio.jpg" alt="Your day at a glance" loading="lazy" width="390" height="844"></div><figcaption class="tag">✓ Where each child is today</figcaption></figure>
+</div>
+<div class="fgroup" id="fg1" role="tabpanel" aria-labelledby="ft1" hidden>
+<div class="fitems"><button type="button" class="fitem" aria-pressed="true" data-img="convivencia" data-title="Two homes, one plan" data-tag="Which days in each home"><b>Two homes, one plan</b><span>You set the days in each home, whatever works for you. Every change is recorded and everyone gets notified.</span></button><button type="button" class="fitem" aria-pressed="false" data-img="hijo" data-title="One profile per child" data-tag="Managed by Mom and Dad"><b>One profile per child</b><span>Even if they live in two homes: school, activities and contacts in one place. Each adult sees only what they're allowed to.</span></button><button type="button" class="fitem" aria-pressed="false" data-img="listas" data-title="The family grocery list" data-tag="Up to date for everyone"><b>The family grocery list</b><span>One person makes it, another does the shopping: check things off at the store and it updates for everyone instantly.</span></button><button type="button" class="fitem" aria-pressed="false" data-img="link" data-title="The schedule for the sitter, nothing to install" data-tag="A link that expires on its own"><b>The schedule for the sitter, nothing to install</b><span>You send a link and they see it in their browser. It expires when you choose and never shows medical appointments.</span></button></div>
+<figure class="phone"><div class="screen"><img src="/capturas/convivencia.jpg" alt="Two homes, one plan" loading="lazy" width="390" height="844"></div><figcaption class="tag">✓ Which days in each home</figcaption></figure>
+</div>
+<div class="fgroup" id="fg2" role="tabpanel" aria-labelledby="ft2" hidden>
+<div class="fitems"><button type="button" class="fitem" aria-pressed="true" data-img="deseos" data-title="Gifts with no repeats and no spoiled surprises" data-tag="The owner can't see who's giving it"><b>Gifts with no repeats and no spoiled surprises</b><span>Whoever is giving something marks it. Everyone sees it except the owner of the list.</span></button><button type="button" class="fitem" aria-pressed="false" data-img="amigo-secreto" data-title="Secret Santa, even without the app" data-tag="Nobody sees the result"><b>Secret Santa, even without the app</b><span>Each person gets their match by email, with that person's wish list. Nobody sees the result, not even the organizer.</span></button></div>
+<figure class="phone"><div class="screen"><img src="/capturas/deseos.jpg" alt="Gifts with no repeats and no spoiled surprises" loading="lazy" width="390" height="844"></div><figcaption class="tag">✓ The owner can't see who's giving it</figcaption></figure>
+</div>
+</div>
+
+<div class="card split">
+<div>
+<p class="kicker">More than organizing</p>
+<h2>Getting organized is also about finding time to be together.</h2>
+<p>Every week, one idea to share: a screen-free dinner, a game night, a walk. Schedule it with a tap, and everyone accepts or suggests another time.</p>
+<p>And on the wall, a “Thank you” for whoever lent you a hand.</p>
+</div>
+<figure class="phone"><div class="screen"><img src="/capturas/momentos.jpg" alt="Question of the week with ideas for being together" loading="lazy" width="390" height="844"></div><figcaption class="tag">✓ A new idea every week</figcaption></figure>
+</div>
+
+<div class="card">
+<p class="kicker">Who it's for</p>
+<h2>For you and your family, at any stage of life.</h2>
+<p>Every family has its own story. Some begin with one person; others grow, blend, share homes or keep important bonds across the distance.</p>
+<p>ClanTidy adapts to each one, so you can organize your spaces and share with whoever you choose.</p>
+<ul class="chips"><li><span class="lic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.8"/><path d="M5 20c0-3.8 3.1-6.3 7-6.3s7 2.5 7 6.3"/></svg></span>Families of one</li><li><span class="lic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.4"/><circle cx="17" cy="9.5" r="2.6"/><path d="M3 19.5c0-3.4 2.7-5.6 6-5.6s6 2.2 6 5.6"/><path d="M16 14.2c2.8 0 5 1.8 5 4.8"/></svg></span>Large families</li><li><span class="lic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10C19.5 15.4 12 20 12 20z"/></svg></span>Traditional</li><li><span class="lic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/></svg></span>Blended</li><li><span class="lic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 11 7.5 6.5l5 4.5"/><path d="M4 10v8h7v-8"/><path d="M12.5 9.5 16.5 6l5 4.5"/><path d="M14 9.5V18h6v-8"/></svg></span>Parents living together</li><li><span class="lic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V12"/><path d="M12 12 6 6M12 12l6-6"/><path d="M4 9V5h4M20 9V5h-4"/></svg></span>Separated parents</li><li><span class="lic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9a5 5 0 0 1 10 0v10.5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 7 19.5z"/><path d="M10 5.5V4a2 2 0 0 1 4 0v1.5"/><path d="M9.5 14h5"/></svg></span>Kids in two homes</li><li><span class="lic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M8.6 6.2C9.4 4 14.6 4 15.4 6.2"/><path d="M5 20c0-3.8 3.1-6.3 7-6.3s7 2.5 7 6.3"/></svg></span>Grandparents</li><li><span class="lic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-6-3.8-6-8.2c0-2 1.4-3.3 3-3.3 1.3 0 2.3.7 3 1.8.7-1.1 1.7-1.8 3-1.8 1.6 0 3 1.3 3 3.3C18 16.2 12 20 12 20z"/><path d="M4 13.5 2.5 15M20 13.5l1.5 1.5"/></svg></span>Caregivers</li><li><span class="lic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span>Loved ones in other cities</li></ul>
+</div>
+
+<div class="manifesto">
+<p class="m1">Your family doesn't have to adapt to ClanTidy. ClanTidy adapts to your family.</p>
+<p>Because every home is different and every relationship has its own rhythm.</p>
+<p class="m2">You decide what to share, with whom and when.</p>
+</div>
+
+<div class="card">
+<p class="kicker">FAQ</p>
+<h2>What people ask us most</h2>
+<details><summary>How does privacy work? Will my ex see everything?</summary><div><p><b>No.</b> Each thing goes only to the right people: when you create an event, a task, a list or a note, you choose who sees it.</p><div class="grid"><div class="tile" style="--c:#C8664A;--b:#F6DED4"><div class="icon" style="--c:#C8664A;--b:#F6DED4;color:#C8664A" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h1zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg></span></div><b>Only me</b>You and nobody else. For example, the list of surprise gifts for Mom.</div><div class="tile" style="--c:#5E8F6C;--b:#E1EEE4"><div class="icon" style="--c:#5E8F6C;--b:#E1EEE4;color:#5E8F6C" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 3.2 21.5 11a.8.8 0 0 1-.5 1.4h-2V20a1 1 0 0 1-1 1h-4v-6h-4v6H6a1 1 0 0 1-1-1v-7.6H3a.8.8 0 0 1-.5-1.4z"/></svg></span></div><b>Household</b>The people who live with you in the same home. For example, the grocery list.</div><div class="tile" style="--c:#4F63C4;--b:#E0E4F7"><div class="icon" style="--c:#4F63C4;--b:#E0E4F7;color:#4F63C4" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><g fill="currentColor"><circle cx="9" cy="8" r="3.3"/><circle cx="16.8" cy="9" r="2.6"/><path d="M2.5 19.5c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6z"/><path d="M15 13.6c.6-.2 1.2-.3 1.8-.3 2.9 0 4.7 2 4.7 4.8v1.4h-4.6c0-2.3-.7-4.3-1.9-5.9z"/></g></svg></span></div><b>Others</b>Family and trusted people who don't live with you. For example, Mom and Dad both see Sofi's game, each in their own home.</div></div>
+<p>What's private in your household is never shared with another home on its own, even if you share things in “Others”. And nothing is shared just because someone is family: each person decides the permissions.</p>
+<p><b>You choose person by person.</b> “Others” holds the people close to you who don't live with you (Grandma, the other parent, the babysitter), and each thing is seen only by those you share it with.</p></div></details>
+<details><summary>How much does it cost?</summary><div><p>ClanTidy is free, with no ads. Pro and Gold are coming soon, priced per household, not per person. See <a href="/en/plans.html">Plans</a>.</p></div></details>
+<details><summary>My kids live in two homes. Do I have to enter everything twice?</summary><div><p>No. Each child has <b>a single profile</b>, even if they live in two homes. The adults from both homes join “Others”, and each one sees and edits only what they're allowed to. The app makes no legal decisions: you set the parenting schedule that works for you.</p></div></details>
+<details><summary>Does it work if I live alone, or if there are lots of us?</summary><div><p>Yes. It doesn't matter if your household is 1, 2 or 10 people. And if your life changes (you move in with someone, have kids, separate), the app adapts: add or connect homes when you need to. “Others” is optional.</p></div></details>
+<details><summary>Can kids use it?</summary><div><p>Yes, if their parents want. A child can have their own account to see and complete their chores, their calendar, their wish list and the pets at home. They don't see purchases, ads or the household's finances. You can also assign them chores without an account.</p></div></details>
+<details><summary>Do Grandma or the babysitter need to install the app?</summary><div><p>Not to look at the schedule: send them a link that opens in the browser, with no account, and expires when you choose. To add things or check them off, yes, with their own free account, and they see only what you share with them. Anyone can join the Secret Santa with just an email.</p></div></details>
+<details><summary>Which phones does it work on?</summary><div><p>Coming soon to Google Play and the App Store. In the meantime, use it in your browser at <a href="https://app.clantidy.com">app.clantidy.com</a>, on your phone or computer.</p></div></details>
+<details><summary>Can I delete my account?</summary><div><p>Yes, anytime, from “My account” in the app. What gets deleted and what may remain is explained in <a href="/eliminar-cuenta.html" hreflang="es">Delete your account</a>.</p></div></details>
+<p class="more"><a href="/en/faq.html">See all questions</a> · <a href="mailto:contacto@clantidy.com">Write to us</a></p>
+</div>
+
+<div class="card">
+<p class="kicker">Coming soon: ClanTidy Pro and Gold</p>
+<h2>For families who want to let go of even more.</h2>
+<div class="cards4"><div class="mini-card" style="--c:#6D3FC0"><span class="lic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1.2"/></svg></span><p>Clear accounts with the other home: every child expense, how it's split and who owes what, with no arguments.</p></div><div class="mini-card" style="--c:#6D3FC0"><span class="lic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="17" height="12.5" rx="2.5"/><path d="M9 7V5.5h6V7"/><path d="M12 10.5v5.5M9.2 13.2h5.6"/></svg></span><p>Health records at hand: allergies, health insurance and medication, only for the people you choose.</p></div><div class="mini-card" style="--c:#6D3FC0"><span class="lic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.5l2.2 10.5h10.6L20.5 7.5H6.4"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg></span><p>The week's meals build the grocery list and leave out anything that causes allergies.</p></div><div class="mini-card" style="--c:#8F5E00"><span class="lic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2-5.2-1.8 5.2-1.8z"/><path d="M18.5 16v4M16.5 18h4"/></svg></span><p>With Gold, you say the plan (“dance on Tuesday, Diego drives”) and the app creates the event and the tasks.</p></div></div>
+<p><b>One price per household, not per person.</b> And what's free stays free. <a href="/en/plans.html">Compare the plans</a></p>
+</div>
+
+<section class="cta">
+<h2>Get back the peace of mind of knowing nothing slips through.</h2>
+<p>Start in under a minute. No card, no passwords and no ads.</p>
+<a class="btn big light" href="https://app.clantidy.com">Start free</a>
+<p class="small">Coming soon to Google Play and the App Store.</p>
+</section>
+<footer><a href="/privacidad.html" hreflang="es">Privacy policy</a><a href="/terminos.html" hreflang="es">Terms and conditions</a><a href="/eliminar-cuenta.html" hreflang="es">Delete your account</a><a href="mailto:contacto@clantidy.com">Contact</a></footer>
+</main>
+<script>(function(){var O=[{"k":"me","t":"Only me","c":"#C8664A","b":"#F6DED4","note":"Nobody else sees it. Not your partner, not the other home."},{"k":"home","t":"Household","c":"#5E8F6C","b":"#E1EEE4","note":"The people who live with you see it. The other home doesn't find out."},{"k":"net","t":"Others","c":"#4F63C4","b":"#E0E4F7","note":"The other home and Grandma see it too. Everything else in your household stays private."}];
+var s=document.getElementById('sim');if(!s)return;var bs=s.querySelectorAll('.sim-opts button');
+function set(k){var o=O.filter(function(x){return x.k===k})[0];
+bs.forEach(function(b){b.setAttribute('aria-checked',b.dataset.k===k)});
+var w=document.getElementById('sim-where');w.textContent=o.t;w.style.color=o.c;w.style.background=o.b;
+document.getElementById('sim-note').textContent=o.note;
+s.querySelectorAll('.sim-people li').forEach(function(li){var on=li.dataset.ks.split(' ').indexOf(k)>=0;li.className=on?'on':'off';li.querySelector('.txt').textContent=on?"Can see":"Hidden"});}
+bs.forEach(function(b){b.onclick=function(){set(b.dataset.k)}});set('home');
+var tabs=document.querySelectorAll('.ftabs [role=tab]');tabs.forEach(function(t){t.onclick=function(){
+tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on})}});
+document.querySelectorAll('.fgroup').forEach(function(g){var items=g.querySelectorAll('.fitem');items.forEach(function(it){it.onclick=function(){
+items.forEach(function(x){x.setAttribute('aria-pressed',x===it)});var f=g.querySelector('.phone');
+f.querySelector('img').src='/capturas/'+it.dataset.img+'.jpg';f.querySelector('img').alt=it.dataset.title;f.querySelector('.tag').textContent='\u2713 '+it.dataset.tag}})});})();</script></body>
+</html>
